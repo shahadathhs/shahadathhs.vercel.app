@@ -11,10 +11,13 @@ const PAGES: { path: string; text: string }[] = [
   { path: '/', text: 'the servers it runs on' },
   { path: '/work', text: 'Khelar Jhuli' },
   ...projects.map((p) => ({ path: `/work/${p.slug}`, text: p.summary })),
+  { path: '/experience', text: 'Digital Pylot' },
+  { path: '/about', text: 'with a backend focus' },
+  { path: '/contact', text: 'mailto:' },
 ];
 
 /** Linked from the navbar already, built in later tasks. */
-const PENDING = ['/experience', '/writing', '/about', '/contact'];
+const PENDING = ['/writing'];
 
 const problems: string[] = [];
 const expect = (ok: boolean, message: string) => {

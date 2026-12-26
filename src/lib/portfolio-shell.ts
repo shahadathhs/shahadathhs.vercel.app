@@ -43,7 +43,7 @@ const DIRS = new Set(['/', '/home', HOME, `${HOME}/projects`]);
 const fileBody = (path: string): string | null => {
   switch (path) {
     case `${HOME}/about`:
-      return heroData.tagline;
+      return heroData.intro;
     case `${HOME}/skills`:
       return skills
         .map((s) => `${s.title}: ${s.description.join(', ')}`)
@@ -291,7 +291,6 @@ export const neofetchStats = (): { key: string; value: string }[] => [
   { key: 'Location', value: heroData.location },
   { key: 'Focus', value: 'Full stack apps, microservices & AI' },
   { key: 'Stack', value: 'React · Next.js · NestJS · TypeScript · Python' },
-  { key: 'Uptime', value: `${heroData.quickStats[0]?.value ?? '2+'} years` },
   { key: 'GitHub', value: heroData.githubLink },
 ];
 
@@ -371,10 +370,10 @@ export function runCommand(raw: string, cwd: string): ShellResult {
   if (name === 'pwd') return { lines: out(cwd, 'plain') };
   if (name === 'whoami') {
     return {
-      lines: out(`${heroData.name} | ${heroData.role}\n${heroData.tagline}`),
+      lines: out(`${heroData.name} | ${heroData.role}\n${heroData.intro}`),
     };
   }
-  if (name === 'about') return { lines: out(heroData.tagline) };
+  if (name === 'about') return { lines: out(heroData.intro) };
   if (name === 'skills') {
     return {
       lines: out(

@@ -6,11 +6,11 @@
 
 ### Full Stack Engineer · Dhaka, Bangladesh
 
-![Typing SVG](https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&size=14&duration=4000&pause=1000&color=000000&center=true&vCenter=true&width=600&lines=Full+Stack+Engineer;Backend-Focused+Builder;Node.js+%26+NestJS+Specialist;TypeScript+%26+Python+Developer;AI-Integrated+Systems+Builder)
+I build the product, the backend behind it, and the servers it runs on.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shahadathhs/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shahadathhs)
-[![Twitter (X)](<https://img.shields.io/badge/Twitter%20(X)-000000?style=for-the-badge&logo=x&logoColor=white>)](https://x.com/shahadathhs)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/shahadathhs)
 [![Medium](https://img.shields.io/badge/Medium-000000?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@shahadathhs)
 [![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/shahadathhs/)
 
@@ -23,13 +23,9 @@
 
 ## 🧠 About Me
 
-I’m a full stack engineer with a backend focus. I build distributed systems and AI-powered services, and I ship the frontends on top of them, so I design APIs around what the UI actually needs: pagination, loading states, and error handling you can build on.
+I'm a full stack engineer in Dhaka with a backend focus. I design APIs around what the interface needs, then build both sides.
 
-If it has an endpoint, I wrote it, documented it, and probably got paged for it once.
-
-I deploy what I build: Docker on AWS, CI/CD pipelines, Linux boxes behind Nginx or Caddy. I optimize for boring, observable systems that are easy to debug at 2am. Production is the deliverable.
-
-**2+** · Years Experience • **Microservices** · Focus • **RAG & Agents** · AI/LLM
+I also run what I build: Docker, CI/CD, Linux servers behind Nginx or Caddy, and the databases underneath. I like systems that are simple to deploy and easy to debug.
 
 ---
 
@@ -89,32 +85,30 @@ _Auth flows shipped to production, JWT, Google OAuth with JWKS verification, Red
 
 ### Back End Developer · Digital Pylot
 
-_Feb 2026 - Present · Dhaka, Bangladesh · On-site_
+_Feb 2026 - Present · Dhaka, Bangladesh_
 
-- Shipped AI features on a large-scale CRM/CMS microservices platform, custom RAG chatbot, tool calling, document retrieval, and workflow automation, backend to deployment.
-- Built a fully customizable CMS, admins manage themes, layouts, pages, and dynamic content with zero code changes, cutting content-ops turnaround to minutes.
-- Developed REST APIs on PostgreSQL and MongoDB with dynamic configuration and role-based notifications driving complex business workflows.
-- Runs on Linux VPS: Nginx, SSL, CI/CD, deployed, monitored, and kept the microservices honest.
+- Build backend services for a CRM and CMS platform in Node.js and FastAPI, on PostgreSQL and MongoDB.
+- Shipped a RAG chatbot with tool calling and document retrieval, from backend to deployment.
+- Built a CMS where admins change themes, layouts and pages without a code change.
+- Set up and run production on Linux: Nginx, SSL, Docker, CI/CD and monitoring.
 
 ### Back End Developer · Softvence Agency
 
-_Jul 2025 - Feb 2026 · Dhaka, Bangladesh · On-site_
+_Jul 2025 - Feb 2026 · Dhaka, Bangladesh_
 
-- Engineered a platform-level payment engine, subscriptions, promo codes, and rule-based automated payouts moving real money, on time.
-- Built Uber-style real-time logistics tracking, dynamic multi-party routing that adapts to live weather.
-- Automated HR and payroll workflows, timezone-aware scheduling, activity streams, and location-aware map services.
-- Shipped AI automation, candidate evaluation, interview generation, and contextual analytics.
-- Owned PostgreSQL schemas (Prisma/Drizzle), Redis caching, and AWS EC2 + S3, with monitoring to prove it.
+- Built the payment engine: subscriptions, promo codes and rule-based automated payouts.
+- Built real-time logistics tracking with multi-party routing that adapts to weather.
+- Built scheduling, clock-in and payroll workflows that work across time zones.
+- Worked directly with clients to turn requirements into features and trace production issues.
 
 ### Web Developer · Monster Studio
 
-_Aug 2024 - Apr 2025 · Chattogram, Bangladesh · On-site_
+_Aug 2024 - Apr 2025 · Chattogram, Bangladesh_
 
-- Shipped features across a monorepo powering 20+ production websites, responsive, SEO-optimized, and fast.
-- Built an AI document assistant with retrieval-based, context-aware answers.
-- Created internal tools, custom CMS and creator utilities wired to external APIs like YouTube.
-- Led a frontend team through code reviews and task coordination, better reviews, faster delivery.
-- Hardened reliability with unit and performance tests across projects.
+- Built and maintained features across a monorepo of 20+ production websites.
+- Built a document assistant that answers from retrieved content.
+- Built CMS features and internal tools on third-party APIs, including YouTube.
+- Led code reviews for the frontend team and added automated tests.
 
 ---
 
@@ -206,7 +200,7 @@ Four traditional Bangladeshi marble games with real rigid-body physics.
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shahadathhossensajib732@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shahadathhs/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shahadathhs)
-[![Twitter (X)](<https://img.shields.io/badge/Twitter%20(X)-000000?style=for-the-badge&logo=x&logoColor=white>)](https://x.com/shahadathhs)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/shahadathhs)
 [![Medium](https://img.shields.io/badge/Medium-000000?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@shahadathhs)
 [![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/shahadathhs/)
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://shahadathhs.bd)
