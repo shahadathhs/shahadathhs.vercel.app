@@ -6,7 +6,9 @@ import { absoluteUrl } from '../src/constant/site';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
 
-const PAGES: { path: string; text: string }[] = [{ path: '/', text: 'Sajib' }];
+const PAGES: { path: string; text: string }[] = [
+  { path: '/', text: 'the servers it runs on' },
+];
 
 const problems: string[] = [];
 const expect = (ok: boolean, message: string) => {

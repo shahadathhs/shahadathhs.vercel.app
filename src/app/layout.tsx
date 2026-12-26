@@ -6,13 +6,9 @@ import { contactEmail } from '@/constant/contactInfo';
 import { skills } from '@/constant/skillsData';
 import { socialLinks } from '@/constant/socialLinks';
 import { UIProvider } from '@/context/ui-context';
-import SectionBackground from '@/components/interactive/SectionBackground';
-import Spotlight from '@/components/interactive/Spotlight';
-import Dock from '@/components/interactive/Dock';
-import AssistiveButton from '@/components/interactive/AssistiveButton';
+import Footer from '@/components/layout/Footer';
+import Navbar from '@/components/layout/Navbar';
 import Terminal from '@/components/interactive/Terminal';
-import Pet from '@/components/interactive/Pet';
-import PetPanel from '@/components/interactive/PetPanel';
 
 const plexSans = IBM_Plex_Sans({
   variable: '--font-ibm-plex-sans',
@@ -115,14 +111,18 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <UIProvider>
-          <SectionBackground />
-          <Spotlight />
-          <Dock />
-          <AssistiveButton />
+          <a
+            href="#main"
+            className="fixed top-3 left-3 z-[70] -translate-y-20 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground focus:translate-y-0"
+          >
+            Skip to content
+          </a>
+          <Navbar />
+          <main id="main" tabIndex={-1} className="min-h-[70dvh] outline-none">
+            {children}
+          </main>
+          <Footer />
           <Terminal />
-          <Pet />
-          <PetPanel />
-          <main className="min-h-dvh">{children}</main>
         </UIProvider>
       </body>
     </html>

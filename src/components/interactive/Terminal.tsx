@@ -71,7 +71,7 @@ function Prompt({
 }
 
 export default function Terminal() {
-  const { terminalOpen, closeTerminal, navigate, openPetPanel } = useUI();
+  const { terminalOpen, closeTerminal } = useUI();
   const [lines, setLines] = useState<Line[]>([]);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -188,11 +188,6 @@ export default function Terminal() {
     }
     if (result.openUrl) {
       window.open(result.openUrl, '_blank', 'noopener,noreferrer');
-    }
-    if (result.navigate) navigate(result.navigate);
-    if (result.openPet) {
-      closeTerminal();
-      openPetPanel();
     }
     const next: Line[] = echo
       ? [{ kind: 'in', path: prevPath, cmd: raw }, ...result.lines]

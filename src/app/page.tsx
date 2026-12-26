@@ -1,4 +1,4 @@
-import OldHome from '@/components/home/OldHome';
+import PageHeader from '@/components/layout/PageHeader';
 import { SITE_NAME } from '@/constant/site';
 import { pageMetadata } from '@/lib/metadata';
 
@@ -13,5 +13,9 @@ export const metadata = {
 };
 
 export default function Home() {
-  return <OldHome />;
+  return (
+    <div className="page">
+      <PageHeader title="I build the product, the backend behind it, and the servers it runs on." />
+    </div>
+  );
 }
