@@ -1,3 +1,17 @@
+# [1.30.0](https://github.com/shahadathhs/shahadathhs.vercel.app/compare/v1.29.0...v1.30.0) (2026-12-26)
+
+### Features
+
+- **design:** tell the portfolio as one story in one style ([3dac816](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/3dac816994e5fdd476b570beea56940ba60ad3f6))
+- **home:** build the new home page and keep old links working ([d8acdbd](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/d8acdbd5622ecc06e4f7671acbf3a6402499f54e))
+- **layout:** replace dock with navbar and footer ([79f3241](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/79f3241692a40f4a40481c54153b5841780839c0))
+- **motion:** add scroll motion ([7cf4bd2](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/7cf4bd21adef18c5c19e76c829e5a5b241369d5d))
+- **pages:** add experience, about and contact ([ee9dc3f](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/ee9dc3fcc17da48b3b2afa22d790c1a2db7aeaac))
+- **site:** move to shahadathhs.bd with new colours and type ([55a6b91](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/55a6b915e124c9710d954007092fa7e4758abf9a))
+- **work:** add project content and images ([c74ebdb](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/c74ebdb87a5099e5ddfd61d591e9a3d38d0ef3e8))
+- **work:** add work grid and project pages ([1dfcd4a](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/1dfcd4a1c11a5f241e198a8533ce9ff29e525e69))
+- **writing:** render medium articles on the server ([4e2268b](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/4e2268b5fd7a6e3b228230c45312f80a37afba97))
+
 # [1.29.0](https://github.com/shahadathhs/shahadathhs.vercel.app/compare/v1.28.0...v1.29.0) (2026-10-24)
 
 ### Features
