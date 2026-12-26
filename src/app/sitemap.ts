@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/constant/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://shahadathhs.vercel.app';
+  const baseUrl = SITE_URL;
   const lastModified = new Date();
 
   return [

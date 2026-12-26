@@ -189,7 +189,7 @@ const response = new ImageResponse(
             }}
           >
             <span style={{ color: GREEN, marginRight: 10 }}>$</span>
-            open shahadathhs.vercel.app
+            open shahadathhs.bd
             <div
               style={{
                 display: 'flex',

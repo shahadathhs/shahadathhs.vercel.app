@@ -4,6 +4,7 @@ import { PINNED_REPOS, projectHighlights } from '@/constant/projectConfig';
 import { experienceData } from '@/constant/experienceData';
 import { contactEmail } from '@/constant/contactInfo';
 import { socialLinks } from '@/constant/socialLinks';
+import { SITE_HOST, SITE_URL } from '@/constant/site';
 import { SECTIONS, type SectionId } from '@/constant/sections';
 
 export const HOME = '/home/visitor';
@@ -159,7 +160,7 @@ export function sshMotdLines(lastLogin: string): Line[] {
         {
           text: ` * Documentation:  https://github.com/shahadathhs
  * Support:         https://www.linkedin.com/in/shahadathhs/
- * Portfolio:       https://shahadathhs.vercel.app`,
+ * Portfolio:       ${SITE_URL}`,
           tone: 'accent',
         },
       ],
@@ -278,7 +279,7 @@ export const NEOFETCH_ART = `      .--.
 
 export const neofetchStats = (): { key: string; value: string }[] => [
   { key: 'OS', value: 'SajibOS 1.0' },
-  { key: 'Host', value: 'shahadathhs.vercel.app' },
+  { key: 'Host', value: SITE_HOST },
   { key: 'Kernel', value: 'Next.js' },
   { key: 'Shell', value: 'zsh' },
   { key: 'Role', value: heroData.role },

@@ -20,7 +20,9 @@
     "prepare": "husky",
     "release": "semantic-release",
     "start": "next start",
-    "readme": "tsx scripts/generate-readme.ts"
+    "readme": "tsx scripts/generate-readme.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "check:site": "tsx tests/site.check.ts"
   },
   "config": {
     "commitizen": {

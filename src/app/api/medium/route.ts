@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { SITE_URL } from '@/constant/site';
 import { parseMediumRss } from '@/services/medium-service';
 
 export const revalidate = 3600;
@@ -20,8 +21,7 @@ export async function GET(request: Request) {
       next: { revalidate: 3600 },
       headers: {
         Accept: 'application/rss+xml, application/xml, text/xml',
-        'User-Agent':
-          'Mozilla/5.0 (compatible; portfolio-feed/1.0; +https://shahadathhs.vercel.app)',
+        'User-Agent': `Mozilla/5.0 (compatible; portfolio-feed/1.0; +${SITE_URL})`,
       },
     });
 

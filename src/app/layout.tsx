@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono } from 'next/font/google';
+import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import './globals.css';
-import { Toaster } from '@/components/ui/sonner';
+import { SITE_NAME, SITE_URL, absoluteUrl } from '@/constant/site';
+import { contactEmail } from '@/constant/contactInfo';
+import { skills } from '@/constant/skillsData';
+import { socialLinks } from '@/constant/socialLinks';
 import { UIProvider } from '@/context/ui-context';
 import SectionBackground from '@/components/interactive/SectionBackground';
 import Spotlight from '@/components/interactive/Spotlight';
@@ -11,248 +14,90 @@ import Terminal from '@/components/interactive/Terminal';
 import Pet from '@/components/interactive/Pet';
 import PetPanel from '@/components/interactive/PetPanel';
 
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: '--font-ibm-plex-mono',
+const plexSans = IBM_Plex_Sans({
+  variable: '--font-ibm-plex-sans',
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   display: 'swap',
 });
 
-const siteUrl = 'https://shahadathhs.vercel.app';
-const name = 'Shahadath Hossen Sajib';
-const shortDescription =
-  'Full Stack Engineer (backend-focused) building scalable APIs, real-time systems, and AI-powered applications with TypeScript, React, Next.js, Node.js, NestJS, and Python.';
-const longDescription =
-  'Full Stack Engineer, backend-focused, building production web applications, scalable APIs, real-time systems, and AI-powered features with TypeScript, React, Next.js, Node.js, NestJS, Python, and FastAPI. Hands-on with PostgreSQL, MongoDB, Redis, RAG and tool calling, Docker, AWS, and Linux-based deployments.';
+const plexMono = IBM_Plex_Mono({
+  variable: '--font-ibm-plex-mono',
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+});
+
+const description =
+  'Full stack engineer in Dhaka, Bangladesh. I build products, the backends behind them, and the servers they run on.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: `${name} | Full Stack Engineer (Node.js, NestJS, Python)`,
-    template: `%s | ${name}`,
+    default: `${SITE_NAME} | Full Stack Engineer`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: longDescription,
-  applicationName: `${name}, Portfolio`,
-  authors: [{ name, url: siteUrl }],
-  creator: name,
-  publisher: name,
-  keywords: [
-    'Shahadath Hossen Sajib',
-    'Shahadath H. Sajib',
-    'Sajib',
-    'Full Stack Engineer',
-    'Full Stack Developer',
-    'Backend Engineer',
-    'Backend Developer',
-    'React',
-    'Next.js',
-    'RAG',
-    'Node.js',
-    'NestJS',
-    'FastAPI',
-    'Express.js',
-    'TypeScript',
-    'JavaScript',
-    'Python',
-    'PostgreSQL',
-    'MongoDB',
-    'Redis',
-    'Prisma',
-    'Drizzle',
-    'Mongoose',
-    'Docker',
-    'AWS',
-    'EC2',
-    'S3',
-    'Nginx',
-    'Caddy',
-    'GitHub Actions',
-    'CI/CD',
-    'Socket.IO',
-    'WebRTC',
-    'BullMQ',
-    'Microservices',
-    'REST API',
-    'Event-Driven Architecture',
-    'OpenAI',
-    'Ollama',
-    'RAG',
-    'Vector Search',
-    'AI',
-    'LLM',
-    'DevOps',
-    'Dhaka',
-    'Bangladesh',
-    'Full Stack Portfolio',
-  ],
-  category: 'technology',
-  classification: 'Full Stack Engineering Portfolio',
+  description,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
   referrer: 'origin-when-cross-origin',
-  alternates: {
-    canonical: '/',
-    languages: {
-      'en-US': '/',
-    },
-  },
-  openGraph: {
-    type: 'profile',
-    locale: 'en_US',
-    url: siteUrl,
-    siteName: `${name} | Full Stack Engineer`,
-    title: `${name} | Full Stack Engineer`,
-    description: shortDescription,
-    firstName: 'Shahadath',
-    lastName: 'Hossen Sajib',
-    username: 'shahadathhs',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: `${name} | Full Stack Engineer Portfolio`,
-        type: 'image/png',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@shahadathhs',
-    creator: '@shahadathhs',
-    title: `${name} | Full Stack Engineer`,
-    description: shortDescription,
-    images: ['/opengraph-image'],
-  },
   robots: {
     index: true,
     follow: true,
-    nocache: false,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    googleBot: { 'max-image-preview': 'large', 'max-snippet': -1 },
   },
   icons: {
     icon: [
       { url: '/icon', type: 'image/png' },
       { url: '/logo.png', type: 'image/png' },
     ],
-    shortcut: ['/icon', '/logo.png'],
     apple: [{ url: '/logo.png', type: 'image/png' }],
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/logo.png',
-      },
-    ],
   },
   manifest: '/manifest.webmanifest',
   verification: {
     google: 'gDV_gmN6sN_n00leYaqzuPnSrB8EL8lgxvHJJUb8GFM',
   },
-  other: {
-    // Person schema — primary
-    'person-schema': JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      name,
-      givenName: 'Shahadath',
-      familyName: 'Hossen Sajib',
-      jobTitle: 'Full Stack Engineer',
-      description: shortDescription,
-      url: siteUrl,
-      image: `${siteUrl}/logo.png`,
-      email: 'mailto:shahadathhossensajib732@gmail.com',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Dhaka',
-        addressCountry: 'Bangladesh',
-      },
-      sameAs: [
-        'https://github.com/shahadathhs',
-        'https://www.linkedin.com/in/shahadathhs/',
-        'https://medium.com/@shahadathhs',
-        'https://leetcode.com/u/shahadathhs/',
-        'https://x.com/shahadathhs',
-        'https://shahadathhs.pages.dev',
-      ],
-      knowsAbout: [
-        'Node.js',
-        'NestJS',
-        'FastAPI',
-        'Express.js',
-        'TypeScript',
-        'JavaScript',
-        'Python',
-        'PostgreSQL',
-        'MongoDB',
-        'Redis',
-        'Prisma',
-        'Mongoose',
-        'Drizzle',
-        'Docker',
-        'AWS',
-        'Nginx',
-        'Caddy',
-        'GitHub Actions',
-        'Socket.IO',
-        'WebRTC',
-        'BullMQ',
-        'Microservices',
-        'REST API',
-        'Event-Driven Architecture',
-        'OpenAI',
-        'Ollama',
-        'RAG',
-        'Vector Search',
-      ],
-      worksFor: {
-        '@type': 'Organization',
-        name: 'Digital Pylot',
-      },
-      nationality: {
-        '@type': 'Country',
-        name: 'Bangladesh',
-      },
-    }),
-    'profilepage-schema': JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'ProfilePage',
-      mainEntity: {
-        '@type': 'Person',
-        name,
-        url: siteUrl,
-      },
-    }),
-    'website-schema': JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: `${name} | Full Stack Engineer Portfolio`,
-      url: siteUrl,
-      author: { '@type': 'Person', name },
-      inLanguage: 'en-US',
-    }),
-  },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
-  ],
+  themeColor: '#0b0f0e',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
 };
 
-const jsonLdScripts = [
-  metadata.other?.['person-schema'],
-  metadata.other?.['profilepage-schema'],
-  metadata.other?.['website-schema'],
-].filter(Boolean);
+const person = {
+  '@type': 'Person',
+  name: SITE_NAME,
+  url: SITE_URL,
+  image: absoluteUrl('/logo.png'),
+  jobTitle: 'Full Stack Engineer',
+  description,
+  email: `mailto:${contactEmail}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Dhaka',
+    addressCountry: 'Bangladesh',
+  },
+  worksFor: { '@type': 'Organization', name: 'Digital Pylot' },
+  knowsAbout: skills.flatMap((s) => s.description),
+  sameAs: socialLinks.map((s) => s.href),
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    { '@type': 'ProfilePage', url: SITE_URL, mainEntity: person },
+    {
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: 'en-US',
+    },
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -260,18 +105,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        {jsonLdScripts.map((json, i) => (
-          <script
-            key={i}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: json as string }}
-          />
-        ))}
-      </head>
-      <body className={`${ibmPlexMono.variable} antialiased font-mono`}>
-        <Toaster />
+    <html
+      lang="en"
+      className={`dark ${plexSans.variable} ${plexMono.variable}`}
+    >
+      <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <UIProvider>
           <SectionBackground />
           <Spotlight />

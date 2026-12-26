@@ -18,12 +18,13 @@ import {
 } from '../src/constant/projectConfig';
 import { socialLinks } from '../src/constant/socialLinks';
 import { contactEmail } from '../src/constant/contactInfo';
+import { SITE_URL } from '../src/constant/site';
 import { aboutMeBio } from '../src/constant/aboutMe';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const GH = 'shahadathhs';
-const PORTFOLIO_URL = 'https://shahadathhs.vercel.app';
+const PORTFOLIO_URL = SITE_URL;
 const BANNER = `https://github.com/${GH}/${GH}.vercel.app/blob/main/public/github-banner.png`;
 
 /** shields.io badge URL (escapes - and _ so they don't break the URL). */
