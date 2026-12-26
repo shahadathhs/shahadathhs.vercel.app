@@ -1,6 +1,7 @@
 export interface TimelineEntry {
   title: string;
   company: string;
+  link: { label: string; href: string };
   location: string;
   designation: string;
   responsibilities: string[];
@@ -10,6 +11,7 @@ export const experienceData: TimelineEntry[] = [
   {
     title: 'Feb 2026 - Present',
     company: 'Digital Pylot',
+    link: { label: 'digitalpylot.com', href: 'https://digitalpylot.com' },
     location: 'Dhaka, Bangladesh · On-site',
     designation: 'Back End Developer',
     responsibilities: [
@@ -22,6 +24,7 @@ export const experienceData: TimelineEntry[] = [
   {
     title: 'Jul 2025 - Feb 2026',
     company: 'Softvence Agency',
+    link: { label: 'softvence.agency', href: 'https://softvence.agency' },
     location: 'Dhaka, Bangladesh · On-site',
     designation: 'Back End Developer',
     responsibilities: [
@@ -35,6 +38,10 @@ export const experienceData: TimelineEntry[] = [
   {
     title: 'Aug 2024 - Apr 2025',
     company: 'Monster Studio',
+    link: {
+      label: 'Monster Studio on Facebook',
+      href: 'https://web.facebook.com/MonsterStudioHQ',
+    },
     location: 'Chattogram, Bangladesh · On-site',
     designation: 'Web Developer',
     responsibilities: [

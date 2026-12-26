@@ -1,59 +1,112 @@
-'use client';
+import JsonLd from '@/components/layout/JsonLd';
+import LegacyHash from '@/components/layout/LegacyHash';
+import JobScene from '@/components/scene/JobScene';
+import TraceScene from '@/components/scene/TraceScene';
+import Chapter from '@/components/story/Chapter';
+import Hero from '@/components/story/Hero';
+import Lines, { profileLines } from '@/components/story/Lines';
+import Page from '@/components/story/Page';
+import ProjectRows from '@/components/story/ProjectRows';
+import Reach from '@/components/story/Reach';
+import Link from 'next/link';
+import { projects } from '@/constant/projects';
+import { SITE_DESCRIPTION, SITE_NAME } from '@/constant/site';
+import { pageMetadata } from '@/lib/metadata';
+import { profilePage } from '@/lib/structured-data';
 
-import { useEffect } from 'react';
-import { useUI } from '@/context/ui-context';
-import { SECTIONS } from '@/constant/sections';
+const title = `${SITE_NAME} | Full Stack Engineer`;
 
-import HeroSection from '@/components/home/HeroSection';
-import AboutMeSection from '@/components/home/AboutMeSection';
-import SkillsSection from '@/components/home/SkillsSection';
-import ExperienceSection from '@/components/home/ExperienceSection';
-import ProjectSection from '@/components/home/ProjectSection';
-import GithubSection from '@/components/home/GithubSection';
-import MediumBlogSection from '@/components/home/MediumBlogSection';
-import ContactSection from '@/components/home/ContactSection';
+export const metadata = {
+  ...pageMetadata({
+    title,
+    description: SITE_DESCRIPTION,
+    path: '/',
+  }),
+  title: { absolute: title },
+};
 
-const SECTION_COMPONENTS = {
-  hero: HeroSection,
-  about: AboutMeSection,
-  skills: SkillsSection,
-  experience: ExperienceSection,
-  projects: ProjectSection,
-  github: GithubSection,
-  blogs: MediumBlogSection,
-  contact: ContactSection,
-} as const;
-
-/** Bottom clearance so the fixed dock never covers section content. */
-const DOCK_CLEARANCE = 'pb-28 md:pb-24';
-
-export default function Home() {
-  const { syncSectionFromScroll } = useUI();
-
-  // Scroll-spy: report which section owns the viewport's upper half so the
-  // dock pill, hash, and terminal `open <section>` all follow the scroll.
-  useEffect(() => {
-    syncSectionFromScroll();
-    const onScroll = () => syncSectionFromScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [syncSectionFromScroll]);
-
+/** One story, from the first job to a product built and run alone. */
+export default function HomePage() {
+  const [lead, ...rest] = projects;
   return (
-    <div className={DOCK_CLEARANCE}>
-      {/* Same max-width shell the deck used — sections never touch the
-          viewport edges; vertical gap replaces the old slide break. */}
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-2 pt-4 sm:px-4 md:gap-24 md:pt-10">
-        <HeroSection />
-        {SECTIONS.slice(1).map(({ id }) => {
-          const Section = SECTION_COMPONENTS[id];
-          return <Section key={id} />;
-        })}
-      </div>
-    </div>
+    <Page>
+      <JsonLd data={profilePage} />
+      <LegacyHash />
+      <Hero />
+
+      <Chapter
+        scene
+        place="valley"
+        command="git log --reverse"
+        aside={<JobScene job="websites" />}
+        title="I started with websites."
+      >
+        <p className="text">
+          At Monster Studio in Chattogram I shipped features across one monorepo
+          behind 20+ production websites, and led a frontend team through code
+          reviews.
+        </p>
+        <p className="text-sm text-white/80">Aug 2024 - Apr 2025</p>
+      </Chapter>
+
+      <Chapter
+        scene
+        place="valley"
+        command="cd ../backend"
+        aside={<JobScene job="backend" />}
+        title="Then I moved to the backend."
+      >
+        <p className="text">
+          At Softvence in Dhaka I built a payment engine with subscriptions and
+          automated payouts, live logistics tracking, and HR and payroll
+          workflows. Real money, on time.
+        </p>
+        <p className="text-sm text-white/80">Jul 2025 - Feb 2026</p>
+      </Chapter>
+
+      <Chapter
+        scene
+        place="falls"
+        command="uptime"
+        aside={<JobScene job="servers" />}
+        title="Now I keep them running too."
+      >
+        <p className="text">
+          At Digital Pylot I ship AI features on a large CRM platform and look
+          after the Linux servers under it: deployed, monitored, and kept
+          honest.
+        </p>
+        <p className="text-sm text-white/80">Feb 2026 - Present</p>
+        <p>
+          <Link href="/experience" className="link">
+            Everything I did at each job
+          </Link>
+        </p>
+      </Chapter>
+
+      <TraceScene project={lead} />
+
+      <ProjectRows
+        projects={rest}
+        intro={
+          <Chapter place="falls" command="ls ~/deployed" title="And six more.">
+            <p className="text">
+              All designed and built end to end. The status on each one is real:
+              this site’s server asks it every few minutes.
+            </p>
+          </Chapter>
+        }
+      />
+
+      <Chapter
+        scene
+        place="shore"
+        command="ping sajib"
+        aside={<Lines items={profileLines} />}
+        title="Have an idea? Let’s take it to production."
+      >
+        <Reach />
+      </Chapter>
+    </Page>
   );
 }

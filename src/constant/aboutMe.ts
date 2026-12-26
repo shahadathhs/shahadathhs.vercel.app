@@ -11,9 +11,10 @@ export type AboutHighlightCard = {
 
 /** Compact about paragraphs, shown stacked under the header. */
 export const aboutParagraphs: string[] = [
-  'I’m a full stack engineer with a backend focus. I build distributed systems and AI-powered services, and I ship the frontends on top of them, so I design APIs around what the UI actually needs: pagination, loading states, and error handling you can build on.',
-  'If it has an endpoint, I wrote it, documented it, and probably got paged for it once.',
-  'I deploy what I build: Docker on AWS, CI/CD pipelines, Linux boxes behind Nginx or Caddy. I optimize for boring, observable systems that are easy to debug at 2am. Production is the deliverable.',
+  'I’m a full stack engineer with a backend focus. I like owning the whole thing: working out what to build, designing it, writing the app and the API, and running the server it lives on.',
+  'Khelar Jhuli is the clearest example. It started as an idea. I built the game, the API, the website, the admin dashboard and the deployment, and I still look after all of it.',
+  'At work I build the parts a business depends on: payments and automated payouts, live logistics tracking, and AI features on a large CRM platform.',
+  'If it has an endpoint, I wrote it, documented it, and probably got paged for it once. Production is the deliverable.',
 ];
 
 /** One card per theme, styled as running services. */
@@ -22,7 +23,7 @@ export const aboutCards: AboutHighlightCard[] = [
     service: 'ownership.service',
     title: 'End-to-end ownership',
     description:
-      'Schema to production, deployment and runtime included. One thread of ownership, no handoff gaps.',
+      'Idea, design, code, deployment and the server after launch. One thread of ownership, no handoff gaps.',
     icon: Workflow,
   },
   {
@@ -47,9 +48,3 @@ export const aboutCards: AboutHighlightCard[] = [
     icon: Cloud,
   },
 ];
-
-export const aboutMeBio = aboutParagraphs;
-
-/** One-line intro under the "About Me" title. */
-export const aboutMeSubtitle =
-  'the human behind the shell. Takes systems from schema to production and keeps them there.';

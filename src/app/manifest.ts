@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next';
+import { SITE_DESCRIPTION, SITE_NAME, USERNAME } from '@/constant/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Shahadath Hossen Sajib | Full Stack Engineer Portfolio',
-    short_name: 'Sajib · Full Stack',
-    description:
-      'Full Stack Engineer (backend-focused) building scalable APIs, real-time systems, and AI-powered applications with TypeScript, React, Next.js, Node.js, NestJS, and Python.',
+    name: `${SITE_NAME} | Full Stack Engineer`,
+    short_name: USERNAME,
+    description: SITE_DESCRIPTION,
     start_url: '/',
     display: 'standalone',
     background_color: '#0a0a0a',
@@ -16,20 +16,20 @@ export default function manifest(): MetadataRoute.Manifest {
     dir: 'ltr',
     icons: [
       {
-        src: '/icon',
-        sizes: '32x32',
+        src: '/icon/192',
+        sizes: '192x192',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/logo.png',
-        sizes: '304x233',
+        src: '/icon/512',
+        sizes: '512x512',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/logo.png',
-        sizes: 'apple-touch-icon',
+        src: '/apple-icon',
+        sizes: '180x180',
         type: 'image/png',
         purpose: 'maskable',
       },
@@ -38,27 +38,22 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         name: 'About',
         short_name: 'About',
-        url: '/#about',
+        url: '/about',
       },
       {
         name: 'Experience',
         short_name: 'Experience',
-        url: '/#experience',
+        url: '/experience',
       },
       {
-        name: 'Skills',
-        short_name: 'Skills',
-        url: '/#skills',
-      },
-      {
-        name: 'Projects',
-        short_name: 'Projects',
-        url: '/#projects',
+        name: 'Work',
+        short_name: 'Work',
+        url: '/work',
       },
       {
         name: 'Contact',
         short_name: 'Contact',
-        url: '/#contact',
+        url: '/contact',
       },
     ],
   };

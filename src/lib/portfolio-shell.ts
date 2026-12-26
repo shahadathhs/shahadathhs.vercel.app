@@ -1,10 +1,10 @@
 import { heroData } from '@/constant/heroData';
 import { skills } from '@/constant/skillsData';
-import { PINNED_REPOS, projectHighlights } from '@/constant/projectConfig';
+import { getProject, projects, type Project } from '@/constant/projects';
 import { experienceData } from '@/constant/experienceData';
 import { contactEmail } from '@/constant/contactInfo';
 import { socialLinks } from '@/constant/socialLinks';
-import { SECTIONS, type SectionId } from '@/constant/sections';
+import { SITE_HOST, SITE_URL } from '@/constant/site';
 
 export const HOME = '/home/visitor';
 
@@ -30,9 +30,32 @@ export type ShellResult = {
   clear?: boolean;
   exit?: boolean;
   openUrl?: string;
-  navigate?: SectionId;
+  /** A page of this site. */
+  navigate?: string;
   openPet?: boolean;
 };
+
+/** Public repository, or the project's own page when the code is private. */
+const projectUrl = (p: Project) => p.repo ?? p.links[0].href;
+
+/** What `open` accepts, besides project names. */
+const OPEN_PAGES = new Map([
+  ['home', '/'],
+  ['work', '/work'],
+  ['projects', '/work'],
+  ['experience', '/experience'],
+  ['writing', '/writing'],
+  ['blogs', '/writing'],
+  ['about', '/about'],
+  ['skills', '/about'],
+  ['github', '/about'],
+  ['contact', '/contact'],
+]);
+
+export const OPEN_TARGETS = [
+  ...OPEN_PAGES.keys(),
+  ...projects.map((p) => p.slug),
+];
 
 const DIRS = new Set(['/', '/home', HOME, `${HOME}/projects`]);
 
@@ -61,12 +84,14 @@ const fileBody = (path: string): string | null => {
       break;
   }
   const repo = path.match(new RegExp(`^${HOME}/projects/([^/]+)$`));
-  if (repo && (PINNED_REPOS as readonly string[]).includes(repo[1])) {
-    const name = repo[1];
-    const bullets = (projectHighlights[name] ?? [])
-      .map((b) => `  - ${b}`)
-      .join('\n');
-    return `${name}\nhttps://github.com/shahadathhs/${name}\n${bullets}`;
+  const project = repo && getProject(repo[1]);
+  if (project) {
+    return [
+      project.name,
+      project.summary,
+      projectUrl(project),
+      ...project.built.map((b) => `  - ${b}`),
+    ].join('\n');
   }
   return null;
 };
@@ -110,7 +135,7 @@ const listDir = (path: string): { name: string; dir: boolean }[] | null => {
     ];
   }
   if (path === `${HOME}/projects`) {
-    return PINNED_REPOS.map((name) => ({ name, dir: false }));
+    return projects.map((p) => ({ name: p.slug, dir: false }));
   }
   return null;
 };
@@ -159,7 +184,7 @@ export function sshMotdLines(lastLogin: string): Line[] {
         {
           text: ` * Documentation:  https://github.com/shahadathhs
  * Support:         https://www.linkedin.com/in/shahadathhs/
- * Portfolio:       https://shahadathhs.vercel.app`,
+ * Portfolio:       ${SITE_URL}`,
           tone: 'accent',
         },
       ],
@@ -232,11 +257,11 @@ export const HELP_LINES: Line[] = [
   cd            change directory
   pwd           print working directory
   cat           read a file
-  open          jump to a section
+  open          go to a page or project
   whoami        who I am
   about         short bio
   skills        tech stack
-  projects      pinned repos
+  projects      selected work
   experience    work history
   contact       email + socials
   social        social links
@@ -278,13 +303,13 @@ export const NEOFETCH_ART = `      .--.
 
 export const neofetchStats = (): { key: string; value: string }[] => [
   { key: 'OS', value: 'SajibOS 1.0' },
-  { key: 'Host', value: 'shahadathhs.vercel.app' },
+  { key: 'Host', value: SITE_HOST },
   { key: 'Kernel', value: 'Next.js' },
   { key: 'Shell', value: 'zsh' },
   { key: 'Role', value: heroData.role },
   { key: 'Location', value: heroData.location },
-  { key: 'Focus', value: 'Full stack apps, microservices & AI' },
-  { key: 'Stack', value: 'React · Next.js · NestJS · TypeScript · Python' },
+  { key: 'Focus', value: 'Products, from idea to production' },
+  { key: 'Stack', value: 'TypeScript, Python, NestJS, FastAPI, Next.js' },
   { key: 'Uptime', value: `${heroData.quickStats[0]?.value ?? '2+'} years` },
   { key: 'GitHub', value: heroData.githubLink },
 ];
@@ -381,12 +406,15 @@ export function runCommand(raw: string, cwd: string): ShellResult {
       lines: [
         {
           kind: 'out',
-          segs: PINNED_REPOS.flatMap((repo, i) => [
-            ...(i ? [{ text: '\n', tone: 'muted' as const }] : []),
+          segs: projects.flatMap((p, i) => [
             {
-              text: `https://github.com/shahadathhs/${repo}`,
+              text: `${i ? '\n' : ''}${p.name.padEnd(16)}`,
+              tone: 'plain' as const,
+            },
+            {
+              text: projectUrl(p),
               tone: 'accent' as const,
-              href: `https://github.com/shahadathhs/${repo}`,
+              href: projectUrl(p),
             },
           ]),
         },
@@ -493,31 +521,17 @@ export function runCommand(raw: string, cwd: string): ShellResult {
     if (!args[0]) {
       return {
         lines: err(
-          'usage: open <about|skills|experience|projects|blogs|contact|home>',
+          'usage: open <home|work|experience|writing|about|contact|project name>',
         ),
       };
     }
     const key = args[0].toLowerCase();
-    const alias: Record<string, SectionId> = {
-      home: 'hero',
-      hero: 'hero',
-      writing: 'blogs',
-      blog: 'blogs',
-    };
-    // 'github' navigates to the GitHub activity section, not the profile URL.
-    if (key === 'github') {
-      return { lines: out('Opening github...', 'ok'), navigate: 'github' };
-    }
-    const id =
-      alias[key] ??
-      (SECTIONS.some((s) => s.id === key) ? (key as SectionId) : null);
-    if (id) {
-      return { lines: out(`Opening ${id}...`, 'ok'), navigate: id };
-    }
-    if ((PINNED_REPOS as readonly string[]).includes(args[0])) {
+    const project = getProject(key);
+    const path = project ? `/work/${project.slug}` : OPEN_PAGES.get(key);
+    if (path) {
       return {
-        lines: out(`Opening ${args[0]} on GitHub...`, 'ok'),
-        openUrl: `https://github.com/shahadathhs/${args[0]}`,
+        lines: out(`Opening ${project?.name ?? key}...`, 'ok'),
+        navigate: path,
       };
     }
     return { lines: err(`open: unknown target '${args[0]}'`) };

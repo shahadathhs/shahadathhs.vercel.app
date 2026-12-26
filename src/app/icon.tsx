@@ -1,29 +1,14 @@
-import { ImageResponse } from 'next/og';
+import { siteIcon } from '@/lib/site-icon';
 
-export const runtime = 'edge';
-export const size = { width: 32, height: 32 };
-export const contentType = 'image/png';
+const SIZES = [48, 192, 512];
 
-export default function Icon() {
-  return new ImageResponse(
-    <div
-      style={{
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: 'linear-gradient(135deg, #0a0a0a 0%, #171717 100%)',
-        color: '#10b981',
-        fontSize: 22,
-        fontWeight: 900,
-        fontFamily: 'monospace',
-        borderRadius: 6,
-        border: '1px solid #262626',
-      }}
-    >
-      {'</>'}
-    </div>,
-    { ...size },
-  );
+export const generateImageMetadata = () =>
+  SIZES.map((size) => ({
+    id: String(size),
+    size: { width: size, height: size },
+    contentType: 'image/png',
+  }));
+
+export default async function Icon({ id }: { id: Promise<string | number> }) {
+  return siteIcon(Number(await id), { drop: 0.86, radius: 0.2 });
 }

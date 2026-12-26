@@ -1,3 +1,9 @@
+import { SITE_URL } from '@/constant/site';
+
+const FEED_URL = 'https://medium.com/feed/@shahadathhs';
+/** Medium's feed never holds more than ten. */
+const POSTS_LIMIT = 10;
+
 export interface MediumPost {
   title: string;
   link: string;
@@ -9,38 +15,26 @@ export interface MediumPost {
   thumbnail: string;
 }
 
-const CACHE_DURATION = 3600 * 1000; // 1 hour
-
-const getCache = <T>(key: string): T | null => {
-  if (typeof window === 'undefined') return null;
-  try {
-    const cached = localStorage.getItem(key);
-    if (!cached) return null;
-    const { data, timestamp } = JSON.parse(cached);
-    if (Date.now() - timestamp > CACHE_DURATION) {
-      localStorage.removeItem(key);
-      return null;
-    }
-    return data;
-  } catch (error) {
-    console.error('Error reading from cache:', error);
-    return null;
-  }
+const ENTITIES: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
 };
 
-const setCache = (key: string, data: unknown) => {
-  if (typeof window === 'undefined') return;
-  try {
-    localStorage.setItem(key, JSON.stringify({ data, timestamp: Date.now() }));
-  } catch (error) {
-    console.error('Error saving to cache:', error);
-  }
-};
+const decodeEntities = (text: string) =>
+  text.replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (all, hex, dec, name) => {
+    if (name) return ENTITIES[name] ?? all;
+    const code = hex ? parseInt(hex, 16) : Number(dec);
+    return code <= 0x10ffff ? String.fromCodePoint(code) : all;
+  });
 
 const stripTags = (html: string) =>
-  html
-    .replace(/<[^>]*>?/gm, ' ')
+  decodeEntities(html.replace(/<[^>]*>?/gm, ' '))
     .replace(/\s+/g, ' ')
+    .replace(/ ([.,;:!?])/g, '$1')
     .trim();
 
 const tagValue = (item: string, tag: string): string => {
@@ -89,7 +83,8 @@ const excerptFromHtml = (html: string): string => {
     .replace(/\s+/g, ' ')
     .trim();
 
-  return excerpt.substring(0, EXCERPT_LEN);
+  if (excerpt.length <= EXCERPT_LEN) return excerpt;
+  return `${excerpt.slice(0, EXCERPT_LEN + 1).replace(/[\s,.;:]+\S*$/, '')}…`;
 };
 
 /** First real cover image, skip rss2json empties and Medium 1×1 tracking pixels. */
@@ -115,7 +110,7 @@ export const parseMediumRss = (xml: string): MediumPost[] => {
       tagValue(item, 'content:encoded') || tagValue(item, 'description') || '';
 
     return {
-      title: tagValue(item, 'title'),
+      title: stripTags(tagValue(item, 'title')),
       link: tagValue(item, 'link').split('?')[0],
       pubDate: tagValue(item, 'pubDate'),
       author: tagValue(item, 'dc:creator') || tagValue(item, 'author'),
@@ -126,30 +121,24 @@ export const parseMediumRss = (xml: string): MediumPost[] => {
   });
 };
 
-export const fetchMediumPosts = async (
-  username: string = 'shahadathhs',
-): Promise<MediumPost[]> => {
-  const cacheKey = `medium_feed_v2_${username}`;
-  const cachedData = getCache<MediumPost[]>(cacheKey);
-  if (cachedData) return cachedData;
-
+/** The latest articles, or an empty list when Medium cannot be read. */
+export async function getMediumPosts(
+  fetcher: typeof fetch = fetch,
+): Promise<MediumPost[]> {
   try {
-    const response = await fetch(
-      `/api/medium?username=${encodeURIComponent(username)}`,
-    );
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch Medium posts: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    const posts: MediumPost[] = Array.isArray(data.posts) ? data.posts : [];
-
-    setCache(cacheKey, posts);
-    return posts;
-  } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error('Error fetching Medium posts:', message);
+    const res = await fetcher(FEED_URL, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
+      headers: {
+        Accept: 'application/rss+xml, application/xml, text/xml',
+        'User-Agent': `Mozilla/5.0 (compatible; portfolio-feed/1.0; +${SITE_URL})`,
+      },
+    });
+    if (!res.ok) return [];
+    return parseMediumRss(await res.text())
+      .filter((post) => post.title && post.link.startsWith('https://'))
+      .slice(0, POSTS_LIMIT);
+  } catch {
     return [];
   }
-};
+}

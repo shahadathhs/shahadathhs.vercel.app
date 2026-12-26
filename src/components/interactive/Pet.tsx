@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useUI } from '@/context/ui-context';
 import { playSound } from '@/lib/sound';
 import { PetSprite } from './PetSprite';
-import { DragCoach, useDragCoach, useIdleWiggle } from './DragCoach';
 
 const SIZE = 72;
 const POS_KEY = 'pet-pos';
@@ -37,14 +36,6 @@ export default function Pet() {
     origTop: number;
   } | null>(null);
   const didDrag = useRef(false);
-  const { show: showCoach, dismiss: dismissCoach } = useDragCoach(
-    'pet-drag-hint',
-    POS_KEY,
-  );
-  const { wiggling, stop: stopWiggle } = useIdleWiggle(
-    'pet-idle-wiggle',
-    POS_KEY,
-  );
 
   // Interaction state
   const [hovered, setHovered] = useState(false);
@@ -65,9 +56,21 @@ export default function Pet() {
   }, []);
 
   useEffect(() => {
-    // Default bottom-right, raised clear of the bottom dock.
+    // Default right side; on a phone below the hero's buttons.
     let fx = 0.8;
     let fy = 0.7;
+    if (window.innerWidth < 640) {
+      const hero = document.querySelector('[data-hero]');
+      const command = hero?.firstElementChild?.getBoundingClientRect();
+      const buttons = hero?.lastElementChild?.getBoundingClientRect();
+      const free = window.innerHeight - SIZE - 8;
+      // Too short a screen for that: sit beside the command instead.
+      const top =
+        command && buttons && buttons.bottom + window.scrollY > free
+          ? command.bottom + window.scrollY + 14 - SIZE
+          : free;
+      fy = Math.max(0, top / window.innerHeight);
+    }
     try {
       const saved = localStorage.getItem(POS_KEY);
       if (saved) {
@@ -153,8 +156,6 @@ export default function Pet() {
         return;
       }
       didDrag.current = true;
-      dismissCoach();
-      stopWiggle();
       const next = toPixels(
         (d.origLeft + dx) / window.innerWidth,
         (d.origTop + dy) / window.innerHeight,
@@ -166,7 +167,7 @@ export default function Pet() {
       latest.current = next;
       setPos(next);
     },
-    [toPixels, dismissCoach, stopWiggle],
+    [toPixels],
   );
 
   const onPointerUp = useCallback(() => {
@@ -198,7 +199,7 @@ export default function Pet() {
 
   return (
     <div
-      className={`fixed z-[60] select-none ${wiggling ? 'idle-wiggle' : ''}`}
+      className="fixed z-[60] select-none"
       style={{ left: pos.left, top: pos.top, touchAction: 'none' }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -227,9 +228,8 @@ export default function Pet() {
       {/* Pet */}
       <div
         className="pet-bob relative cursor-grab active:cursor-grabbing"
-        title="Pet me"
+        title="Pet me, or drag me"
       >
-        <DragCoach show={showCoach} side="left" />
         <div
           style={{
             transform: reacting ? 'scale(1.15)' : 'scale(1)',

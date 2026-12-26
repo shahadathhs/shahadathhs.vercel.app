@@ -24,14 +24,13 @@ export const heroData = {
 
   typewriterWords: [
     'Full Stack Engineer',
-    'Backend-Focused Builder',
-    'Node.js & NestJS Specialist',
-    'TypeScript & Python Developer',
-    'AI-Integrated Systems Builder',
+    'From Idea to Production',
+    'Backend at Heart',
+    'Design, Code and Servers',
   ],
 
   tagline:
-    'Full stack engineer, backend-focused, building microservices and AI powered systems with Node.js, TypeScript, and Python. Writes about them after midnight. You are welcome to deploy.',
+    'I take products from idea to production: the design, the app, the API and the server it runs on. Then I keep them running, and write about it after midnight. You are welcome to deploy.',
 
   resumeLink:
     'https://drive.google.com/file/d/1dtZCEgZyof-qrUreeVpXDlOovosegpuf/view',
