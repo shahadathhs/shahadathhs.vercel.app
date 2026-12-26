@@ -12,12 +12,10 @@ const PAGES: { path: string; text: string }[] = [
   { path: '/work', text: 'Khelar Jhuli' },
   ...projects.map((p) => ({ path: `/work/${p.slug}`, text: p.summary })),
   { path: '/experience', text: 'Digital Pylot' },
+  { path: '/writing', text: 'on Medium' },
   { path: '/about', text: 'with a backend focus' },
   { path: '/contact', text: 'mailto:' },
 ];
-
-/** Linked from the navbar already, built in later tasks. */
-const PENDING = ['/writing'];
 
 const problems: string[] = [];
 const expect = (ok: boolean, message: string) => {
@@ -44,12 +42,10 @@ await Promise.all(
 );
 
 await Promise.all(
-  [...links]
-    .filter((href) => !PENDING.includes(href))
-    .map(async (href) => {
-      const { status } = await fetch(BASE + href);
-      expect(status === 200, `link ${href}: status ${status}`);
-    }),
+  [...links].map(async (href) => {
+    const { status } = await fetch(BASE + href);
+    expect(status === 200, `link ${href}: status ${status}`);
+  }),
 );
 
 const missing = await fetch(`${BASE}/work/nope`);

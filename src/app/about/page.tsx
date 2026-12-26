@@ -4,6 +4,8 @@ import { aboutParagraphs } from '@/constant/aboutMe';
 import { skills } from '@/constant/skillsData';
 import { pageMetadata } from '@/lib/metadata';
 
+export const revalidate = 86400;
+
 export const metadata = pageMetadata({
   title: 'About',
   description: aboutParagraphs[0],
