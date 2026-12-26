@@ -44,7 +44,7 @@ function Figure({ shot, className }: { shot: Shot; className?: string }) {
         alt={shot.alt}
         width={shot.width}
         height={shot.height}
-        sizes={isPhone(shot) ? '240px' : '(min-width: 1024px) 940px, 100vw'}
+        sizes={isPhone(shot) ? '290px' : '(min-width: 1024px) 940px, 100vw'}
         className="w-full rounded-md"
       />
       <figcaption className="mt-3 text-sm text-white/80">{shot.alt}</figcaption>
@@ -57,6 +57,27 @@ function Gallery({ shots }: { shots: Shot[] }) {
   const wide = shots.filter((shot) => !isPhone(shot));
   const phones = shots.filter(isPhone);
   const cells = wide.length + (phones.length ? 1 : 0);
+
+  // Only phones: always one row. On a phone it is swiped sideways.
+  if (!wide.length) {
+    return (
+      <div
+        role="group"
+        aria-label="Screenshots"
+        tabIndex={0}
+        className="-mr-5 flex snap-x items-start gap-5 overflow-x-auto pt-3 pr-5 pb-2 md:mr-0 md:gap-8 md:overflow-visible md:pr-0 lg:gap-14"
+      >
+        {phones.map((shot) => (
+          <Figure
+            key={shot.src}
+            shot={shot}
+            className="w-[72%] shrink-0 snap-start md:w-auto md:flex-1"
+          />
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="grid items-start gap-x-14 gap-y-10 pt-3 lg:grid-cols-2">
       {wide.map((shot, i) => (
