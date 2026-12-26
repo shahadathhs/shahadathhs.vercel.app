@@ -2,11 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Terminal as TerminalIcon, X } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useUI } from '@/context/ui-context';
-import { SECTIONS } from '@/constant/sections';
-import { projects } from '@/constant/projects';
 import {
   COMMANDS,
+  OPEN_TARGETS,
   HOME,
   NEOFETCH_ART,
   dirEntries,
@@ -72,6 +72,7 @@ function Prompt({
 
 export default function Terminal() {
   const { terminalOpen, closeTerminal } = useUI();
+  const router = useRouter();
   const [lines, setLines] = useState<Line[]>([]);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -189,6 +190,10 @@ export default function Terminal() {
     if (result.openUrl) {
       window.open(result.openUrl, '_blank', 'noopener,noreferrer');
     }
+    if (result.navigate) {
+      router.push(result.navigate);
+      closeTerminal();
+    }
     const next: Line[] = echo
       ? [{ kind: 'in', path: prevPath, cmd: raw }, ...result.lines]
       : result.lines;
@@ -251,11 +256,7 @@ export default function Terminal() {
       return;
     }
     if (cmd === 'open') {
-      applyMatch(
-        [...SECTIONS.map((s) => s.id), ...projects.map((p) => p.slug)],
-        prefix,
-        lead,
-      );
+      applyMatch(OPEN_TARGETS, prefix, lead);
     }
   };
 

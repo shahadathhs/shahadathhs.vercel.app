@@ -5,7 +5,6 @@ import { experienceData } from '@/constant/experienceData';
 import { contactEmail } from '@/constant/contactInfo';
 import { socialLinks } from '@/constant/socialLinks';
 import { SITE_HOST, SITE_URL } from '@/constant/site';
-import { SECTIONS, type SectionId } from '@/constant/sections';
 
 export const HOME = '/home/visitor';
 
@@ -31,12 +30,31 @@ export type ShellResult = {
   clear?: boolean;
   exit?: boolean;
   openUrl?: string;
-  navigate?: SectionId;
-  openPet?: boolean;
+  /** A page of this site. */
+  navigate?: string;
 };
 
 /** Public repository, or the project's own page when the code is private. */
 const projectUrl = (p: Project) => p.repo ?? p.links[0].href;
+
+/** What `open` accepts, besides project names. */
+const OPEN_PAGES = new Map([
+  ['home', '/'],
+  ['work', '/work'],
+  ['projects', '/work'],
+  ['experience', '/experience'],
+  ['writing', '/writing'],
+  ['blogs', '/writing'],
+  ['about', '/about'],
+  ['skills', '/about'],
+  ['github', '/about'],
+  ['contact', '/contact'],
+]);
+
+export const OPEN_TARGETS = [
+  ...OPEN_PAGES.keys(),
+  ...projects.map((p) => p.slug),
+];
 
 const DIRS = new Set(['/', '/home', HOME, `${HOME}/projects`]);
 
@@ -238,7 +256,7 @@ export const HELP_LINES: Line[] = [
   cd            change directory
   pwd           print working directory
   cat           read a file
-  open          jump to a section
+  open          go to a page or project
   whoami        who I am
   about         short bio
   skills        tech stack
@@ -250,7 +268,6 @@ export const HELP_LINES: Line[] = [
   github        open GitHub
   linkedin      open LinkedIn
   blog          open Medium
-  pet           companion settings
   echo          print text
   date          current date
   uname         OS name
@@ -345,7 +362,6 @@ export const COMMANDS = [
   'github',
   'linkedin',
   'blog',
-  'pet',
   'echo',
   'date',
   'uname',
@@ -454,10 +470,6 @@ export function runCommand(raw: string, cwd: string): ShellResult {
       openUrl: 'https://medium.com/@shahadathhs',
     };
   }
-  if (name === 'pet') {
-    return { lines: out('Opening companion settings...', 'ok'), openPet: true };
-  }
-
   if (name === 'ls') {
     const target = resolvePath(cwd, args[0]);
     const entries = listDir(target);
@@ -501,32 +513,17 @@ export function runCommand(raw: string, cwd: string): ShellResult {
     if (!args[0]) {
       return {
         lines: err(
-          'usage: open <about|skills|experience|projects|blogs|contact|home>',
+          'usage: open <home|work|experience|writing|about|contact|project name>',
         ),
       };
     }
     const key = args[0].toLowerCase();
-    const alias: Record<string, SectionId> = {
-      home: 'hero',
-      hero: 'hero',
-      writing: 'blogs',
-      blog: 'blogs',
-    };
-    // 'github' navigates to the GitHub activity section, not the profile URL.
-    if (key === 'github') {
-      return { lines: out('Opening github...', 'ok'), navigate: 'github' };
-    }
-    const id =
-      alias[key] ??
-      (SECTIONS.some((s) => s.id === key) ? (key as SectionId) : null);
-    if (id) {
-      return { lines: out(`Opening ${id}...`, 'ok'), navigate: id };
-    }
     const project = getProject(key);
-    if (project) {
+    const path = project ? `/work/${project.slug}` : OPEN_PAGES.get(key);
+    if (path) {
       return {
-        lines: out(`Opening ${project.name}...`, 'ok'),
-        openUrl: projectUrl(project),
+        lines: out(`Opening ${project?.name ?? key}...`, 'ok'),
+        navigate: path,
       };
     }
     return { lines: err(`open: unknown target '${args[0]}'`) };

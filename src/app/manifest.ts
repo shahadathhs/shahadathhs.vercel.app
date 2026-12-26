@@ -1,65 +1,22 @@
 import type { MetadataRoute } from 'next';
+import { NAV_ITEMS } from '@/constant/navigationLinks';
+import { SITE_NAME } from '@/constant/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Shahadath Hossen Sajib | Full Stack Engineer Portfolio',
-    short_name: 'Sajib · Full Stack',
+    name: `${SITE_NAME} | Full Stack Engineer`,
+    short_name: 'Sajib',
     description:
-      'Full Stack Engineer (backend-focused) building scalable APIs, real-time systems, and AI-powered applications with TypeScript, React, Next.js, Node.js, NestJS, and Python.',
+      'Full stack engineer in Dhaka, Bangladesh. Projects, experience and writing.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0b0f0e',
     theme_color: '#0b0f0e',
-    orientation: 'portrait-primary',
-    categories: ['technology', 'developer', 'portfolio', 'engineering'],
     lang: 'en-US',
-    dir: 'ltr',
     icons: [
-      {
-        src: '/icon',
-        sizes: '32x32',
-        type: 'image/png',
-        purpose: 'any',
-      },
-      {
-        src: '/logo.png',
-        sizes: '304x233',
-        type: 'image/png',
-        purpose: 'any',
-      },
-      {
-        src: '/logo.png',
-        sizes: 'apple-touch-icon',
-        type: 'image/png',
-        purpose: 'maskable',
-      },
+      { src: '/icon', sizes: '32x32', type: 'image/png' },
+      { src: '/logo.png', sizes: '304x233', type: 'image/png' },
     ],
-    shortcuts: [
-      {
-        name: 'About',
-        short_name: 'About',
-        url: '/#about',
-      },
-      {
-        name: 'Experience',
-        short_name: 'Experience',
-        url: '/#experience',
-      },
-      {
-        name: 'Skills',
-        short_name: 'Skills',
-        url: '/#skills',
-      },
-      {
-        name: 'Projects',
-        short_name: 'Projects',
-        url: '/#projects',
-      },
-      {
-        name: 'Contact',
-        short_name: 'Contact',
-        url: '/#contact',
-      },
-    ],
+    shortcuts: NAV_ITEMS.map(({ label, href }) => ({ name: label, url: href })),
   };
 }

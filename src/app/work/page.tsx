@@ -18,7 +18,7 @@ export default function WorkPage() {
   return (
     <div className="page pb-28">
       <PageHeader title="Work" intro={intro} />
-      <FeaturedProject project={lead} />
+      <FeaturedProject project={lead} priority />
       <div className="mt-24 grid gap-x-10 gap-y-16 min-[760px]:grid-cols-2">
         {rest.map((project) => (
           <ProjectCard key={project.slug} project={project} />

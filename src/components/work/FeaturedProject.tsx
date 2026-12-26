@@ -4,7 +4,14 @@ import { Button } from '@/components/ui/button';
 import type { Project } from '@/constant/projects';
 
 /** The lead project: one large screenshot with its story underneath. */
-export default function FeaturedProject({ project }: { project: Project }) {
+export default function FeaturedProject({
+  project,
+  priority = false,
+}: {
+  project: Project;
+  /** Set when the screenshot is at the top of its page. */
+  priority?: boolean;
+}) {
   const { slug, name, summary, intro, status, links, cover } = project;
   return (
     <article>
@@ -14,7 +21,7 @@ export default function FeaturedProject({ project }: { project: Project }) {
         width={cover.width}
         height={cover.height}
         sizes="(min-width: 1216px) 1152px, 100vw"
-        priority
+        priority={priority}
         className="aspect-[16/10] w-full rounded-lg border object-cover sm:aspect-[2/1]"
       />
       <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-12">
