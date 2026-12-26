@@ -1,3 +1,9 @@
+# [1.31.0](https://github.com/shahadathhs/shahadathhs.vercel.app/compare/v1.30.0...v1.31.0) (2026-12-26)
+
+### Features
+
+- **work:** show DropGrid and GuliBatto up close ([f626312](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/f62631228ccdfc11471b535f7a9150e5e5253ecd))
+
 # [1.30.0](https://github.com/shahadathhs/shahadathhs.vercel.app/compare/v1.29.0...v1.30.0) (2026-12-26)
 
 ### Features
