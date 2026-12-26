@@ -169,7 +169,8 @@ export const projects: Project[] = [
     slug: 'systemix',
     name: 'Systemix',
     kind: 'TypeScript toolkit',
-    summary: 'Eleven published packages for building secure Node.js systems.',
+    summary:
+      'Eight security libraries and three developer tools for Node.js, all published.',
     intro:
       'A small standard library for Node.js: typed environment loading, password hashing, encryption, tokens, IDs and rate limiting, plus shared tooling configs.',
     role,
