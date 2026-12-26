@@ -11,6 +11,7 @@ import {
 
 export type Skill = {
   title: string;
+  /** What it is used for, in one line. */
   summary: string;
   description: string[];
   icon: typeof Code2;
@@ -20,28 +21,40 @@ export const skills: Skill[] = [
   {
     title: 'Languages',
     summary:
-      'TypeScript-first for type-safe backends; Python for AI, automation, and FastAPI services.',
+      'TypeScript first, with Python for AI, automation and FastAPI services.',
     description: ['TypeScript', 'JavaScript (ES6+)', 'Python'],
     icon: Code2,
   },
   {
-    title: 'Frontend',
-    summary:
-      'React and Next.js interfaces built against the APIs I design, from dashboards to full product sites.',
-    description: ['React', 'Next.js'],
-    icon: LayoutDashboard,
-  },
-  {
     title: 'Backend',
     summary:
-      'Node.js/NestJS for real-time and modular services; FastAPI for ML and async workloads.',
+      'NestJS for real-time and modular services, FastAPI for AI and async work.',
     description: ['Node.js', 'NestJS', 'FastAPI', 'Express.js'],
     icon: Server,
   },
   {
+    title: 'AI & LLM',
+    summary:
+      'RAG chatbots, tool calling and document search in production, on local or hosted models.',
+    description: [
+      'OpenAI API',
+      'Ollama',
+      'RAG',
+      'Tool Calling',
+      'Vector Search',
+    ],
+    icon: BrainCircuit,
+  },
+  {
+    title: 'Frontend',
+    summary: 'Product sites and dashboards, built against the APIs I design.',
+    description: ['React', 'Next.js'],
+    icon: LayoutDashboard,
+  },
+  {
     title: 'Data Layer',
     summary:
-      'Polyglot persistence, relational, document, and in-memory stores chosen per workload, with typed access through Prisma and Drizzle.',
+      'A store that suits each job, with typed access through Prisma and Drizzle.',
     description: [
       'PostgreSQL',
       'MongoDB',
@@ -53,9 +66,16 @@ export const skills: Skill[] = [
     icon: Database,
   },
   {
+    title: 'Realtime',
+    summary:
+      'Live streaming from RTMP to HLS, chat and signaling, and background queues.',
+    description: ['Socket.IO', 'WebRTC', 'BullMQ', 'Redis Pub/Sub', 'mediamtx'],
+    icon: Radio,
+  },
+  {
     title: 'Cloud & DevOps',
     summary:
-      'Containerized deployments on AWS, automated through CI/CD and reverse-proxied on Linux.',
+      'Containers shipped through CI/CD and run behind a reverse proxy on Linux.',
     description: [
       'Docker',
       'AWS (EC2, S3)',
@@ -66,23 +86,9 @@ export const skills: Skill[] = [
     icon: Cloud,
   },
   {
-    title: 'Realtime',
-    summary:
-      'Live streaming (RTMP → HLS via mediamtx), signaling, and queue-driven background processing at product scale.',
-    description: ['Socket.IO', 'WebRTC', 'BullMQ', 'Redis Pub/Sub', 'mediamtx'],
-    icon: Radio,
-  },
-  {
-    title: 'AI & LLM',
-    summary:
-      'Production AI features, RAG pipelines, tool calling, and vector search over self-hosted or OpenAI models.',
-    description: ['OpenAI API', 'Ollama', 'RAG', 'Vector Search'],
-    icon: BrainCircuit,
-  },
-  {
     title: 'Security & Auth',
     summary:
-      'Auth flows shipped to production, JWT, Google OAuth with JWKS verification, Redis-backed OTP, 2FA, and RBAC.',
+      'Token and Google sign-in, one-time codes and role-based access, shipped to production.',
     description: ['JWT', 'OAuth 2.0', '2FA & OTP', 'RBAC'],
     icon: ShieldCheck,
   },

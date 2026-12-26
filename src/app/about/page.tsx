@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Chapter from '@/components/story/Chapter';
 import Facts from '@/components/story/Facts';
 import Lines from '@/components/story/Lines';
@@ -73,11 +74,20 @@ export default async function AboutPage() {
       />
 
       <Chapter
+        id="skills"
         command="stack --list"
-        title="What I work with"
+        title="Skills"
         detail={
           <Facts
-            items={skills.map((s) => [s.title, s.description.join(', ')])}
+            items={skills.map((s) => [
+              s.title,
+              <Fragment key={s.title}>
+                {s.description.join(', ')}
+                <span className="mt-1 block text-sm text-white/80">
+                  {s.summary}
+                </span>
+              </Fragment>,
+            ])}
           />
         }
       />
