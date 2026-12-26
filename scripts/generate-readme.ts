@@ -11,11 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { heroData } from '../src/constant/heroData';
 import { skills } from '../src/constant/skillsData';
 import { experienceData } from '../src/constant/experienceData';
-import {
-  PINNED_REPOS,
-  projectDemos,
-  projectHighlights,
-} from '../src/constant/projectConfig';
+import { projects } from '../src/constant/projects';
 import { socialLinks } from '../src/constant/socialLinks';
 import { contactEmail } from '../src/constant/contactInfo';
 import { SITE_URL } from '../src/constant/site';
@@ -119,14 +115,11 @@ push('---', '');
 
 /* ----------------------------- Projects --------------------------- */
 push('## 🚀 Projects', '');
-push(
-  `Pinned open-source work — [explore all on GitHub](https://github.com/${GH}?tab=repositories).`,
-  '',
-);
-for (const repo of PINNED_REPOS) {
-  push(`### [${repo}](https://github.com/${GH}/${repo})`, '');
-  if (projectDemos[repo]) push(`[Live Demo](${projectDemos[repo]})`, '');
-  for (const h of projectHighlights[repo] ?? []) push(`- ${h}`);
+for (const p of projects) {
+  push(`### [${p.name}](${p.repo ?? p.links[0].href})`, '');
+  push(p.summary, '');
+  push(p.links.map((l) => `[${l.label}](${l.href})`).join(' · '), '');
+  for (const b of p.built) push(`- ${b}`);
   push('');
 }
 push('---', '');

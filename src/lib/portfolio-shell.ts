@@ -1,6 +1,6 @@
 import { heroData } from '@/constant/heroData';
 import { skills } from '@/constant/skillsData';
-import { PINNED_REPOS, projectHighlights } from '@/constant/projectConfig';
+import { getProject, projects, type Project } from '@/constant/projects';
 import { experienceData } from '@/constant/experienceData';
 import { contactEmail } from '@/constant/contactInfo';
 import { socialLinks } from '@/constant/socialLinks';
@@ -35,6 +35,9 @@ export type ShellResult = {
   openPet?: boolean;
 };
 
+/** Public repository, or the project's own page when the code is private. */
+const projectUrl = (p: Project) => p.repo ?? p.links[0].href;
+
 const DIRS = new Set(['/', '/home', HOME, `${HOME}/projects`]);
 
 const fileBody = (path: string): string | null => {
@@ -62,12 +65,14 @@ const fileBody = (path: string): string | null => {
       break;
   }
   const repo = path.match(new RegExp(`^${HOME}/projects/([^/]+)$`));
-  if (repo && (PINNED_REPOS as readonly string[]).includes(repo[1])) {
-    const name = repo[1];
-    const bullets = (projectHighlights[name] ?? [])
-      .map((b) => `  - ${b}`)
-      .join('\n');
-    return `${name}\nhttps://github.com/shahadathhs/${name}\n${bullets}`;
+  const project = repo && getProject(repo[1]);
+  if (project) {
+    return [
+      project.name,
+      project.summary,
+      projectUrl(project),
+      ...project.built.map((b) => `  - ${b}`),
+    ].join('\n');
   }
   return null;
 };
@@ -111,7 +116,7 @@ const listDir = (path: string): { name: string; dir: boolean }[] | null => {
     ];
   }
   if (path === `${HOME}/projects`) {
-    return PINNED_REPOS.map((name) => ({ name, dir: false }));
+    return projects.map((p) => ({ name: p.slug, dir: false }));
   }
   return null;
 };
@@ -237,7 +242,7 @@ export const HELP_LINES: Line[] = [
   whoami        who I am
   about         short bio
   skills        tech stack
-  projects      pinned repos
+  projects      selected work
   experience    work history
   contact       email + socials
   social        social links
@@ -382,12 +387,15 @@ export function runCommand(raw: string, cwd: string): ShellResult {
       lines: [
         {
           kind: 'out',
-          segs: PINNED_REPOS.flatMap((repo, i) => [
-            ...(i ? [{ text: '\n', tone: 'muted' as const }] : []),
+          segs: projects.flatMap((p, i) => [
             {
-              text: `https://github.com/shahadathhs/${repo}`,
+              text: `${i ? '\n' : ''}${p.name.padEnd(16)}`,
+              tone: 'plain' as const,
+            },
+            {
+              text: projectUrl(p),
               tone: 'accent' as const,
-              href: `https://github.com/shahadathhs/${repo}`,
+              href: projectUrl(p),
             },
           ]),
         },
@@ -515,10 +523,11 @@ export function runCommand(raw: string, cwd: string): ShellResult {
     if (id) {
       return { lines: out(`Opening ${id}...`, 'ok'), navigate: id };
     }
-    if ((PINNED_REPOS as readonly string[]).includes(args[0])) {
+    const project = getProject(key);
+    if (project) {
       return {
-        lines: out(`Opening ${args[0]} on GitHub...`, 'ok'),
-        openUrl: `https://github.com/shahadathhs/${args[0]}`,
+        lines: out(`Opening ${project.name}...`, 'ok'),
+        openUrl: projectUrl(project),
       };
     }
     return { lines: err(`open: unknown target '${args[0]}'`) };

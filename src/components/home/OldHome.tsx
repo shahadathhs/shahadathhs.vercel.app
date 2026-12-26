@@ -8,7 +8,6 @@ import HeroSection from '@/components/home/HeroSection';
 import AboutMeSection from '@/components/home/AboutMeSection';
 import SkillsSection from '@/components/home/SkillsSection';
 import ExperienceSection from '@/components/home/ExperienceSection';
-import ProjectSection from '@/components/home/ProjectSection';
 import GithubSection from '@/components/home/GithubSection';
 import MediumBlogSection from '@/components/home/MediumBlogSection';
 import ContactSection from '@/components/home/ContactSection';
@@ -18,7 +17,6 @@ const SECTION_COMPONENTS = {
   about: AboutMeSection,
   skills: SkillsSection,
   experience: ExperienceSection,
-  projects: ProjectSection,
   github: GithubSection,
   blogs: MediumBlogSection,
   contact: ContactSection,
@@ -50,8 +48,9 @@ export default function Home() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-2 pt-4 sm:px-4 md:gap-24 md:pt-10">
         <HeroSection />
         {SECTIONS.slice(1).map(({ id }) => {
-          const Section = SECTION_COMPONENTS[id];
-          return <Section key={id} />;
+          const Section =
+            SECTION_COMPONENTS[id as keyof typeof SECTION_COMPONENTS];
+          return Section && <Section key={id} />;
         })}
       </div>
     </div>

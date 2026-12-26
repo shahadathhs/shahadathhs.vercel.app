@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Terminal as TerminalIcon, X } from 'lucide-react';
 import { useUI } from '@/context/ui-context';
 import { SECTIONS } from '@/constant/sections';
-import { PINNED_REPOS } from '@/constant/projectConfig';
+import { projects } from '@/constant/projects';
 import {
   COMMANDS,
   HOME,
@@ -256,7 +256,11 @@ export default function Terminal() {
       return;
     }
     if (cmd === 'open') {
-      applyMatch([...SECTIONS.map((s) => s.id), ...PINNED_REPOS], prefix, lead);
+      applyMatch(
+        [...SECTIONS.map((s) => s.id), ...projects.map((p) => p.slug)],
+        prefix,
+        lead,
+      );
     }
   };
 
