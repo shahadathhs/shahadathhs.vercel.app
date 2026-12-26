@@ -1,4 +1,50 @@
-export const aboutParagraphs = [
-  "I'm a full stack engineer in Dhaka with a backend focus. I design APIs around what the interface needs, then build both sides.",
-  'I also run what I build: Docker, CI/CD, Linux servers behind Nginx or Caddy, and the databases underneath. I like systems that are simple to deploy and easy to debug.',
+import type { LucideIcon } from 'lucide-react';
+import { BrainCircuit, Cloud, Network, Workflow } from 'lucide-react';
+
+export type AboutHighlightCard = {
+  /** systemd-style unit name shown in the card header */
+  service: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+};
+
+/** Compact about paragraphs, shown stacked under the header. */
+export const aboutParagraphs: string[] = [
+  'I’m a full stack engineer with a backend focus. I like owning the whole thing: working out what to build, designing it, writing the app and the API, and running the server it lives on.',
+  'Khelar Jhuli is the clearest example. It started as an idea. I built the game, the API, the website, the admin dashboard and the deployment, and I still look after all of it.',
+  'At work I build the parts a business depends on: payments and automated payouts, live logistics tracking, and AI features on a large CRM platform.',
+  'If it has an endpoint, I wrote it, documented it, and probably got paged for it once. Production is the deliverable.',
+];
+
+/** One card per theme, styled as running services. */
+export const aboutCards: AboutHighlightCard[] = [
+  {
+    service: 'ownership.service',
+    title: 'End-to-end ownership',
+    description:
+      'Idea, design, code, deployment and the server after launch. One thread of ownership, no handoff gaps.',
+    icon: Workflow,
+  },
+  {
+    service: 'arch.service',
+    title: 'Microservices & contracts',
+    description:
+      'Clear boundaries, strong contracts, async patterns that decouple services and absorb load. Boring architecture on purpose.',
+    icon: Network,
+  },
+  {
+    service: 'ai.service',
+    title: 'AI in production',
+    description:
+      'RAG pipelines, tool calling, and vector search serving real users, not demos. Plus real-time tracking at product scale.',
+    icon: BrainCircuit,
+  },
+  {
+    service: 'ops.service',
+    title: 'CI/CD & operations',
+    description:
+      'Pipelines and AWS deploys that are smooth and reversible, with monitoring that catches issues before users do.',
+    icon: Cloud,
+  },
 ];

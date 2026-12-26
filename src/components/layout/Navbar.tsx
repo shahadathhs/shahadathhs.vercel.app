@@ -1,127 +1,85 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import * as Dialog from '@radix-ui/react-dialog';
-import { Menu, X } from 'lucide-react';
-import { useScrollLock } from '@/components/motion/SmoothScroll';
-import { Button } from '@/components/ui/button';
+import { usePathname, useRouter } from 'next/navigation';
 import { NAV_ITEMS, isActive } from '@/constant/navigationLinks';
-import { cn } from '@/lib/utils';
+import { useUI } from '@/context/ui-context';
+import Logo from '@/components/layout/Logo';
+import QuickMenu from '@/components/layout/QuickMenu';
 
-const HIDE_AFTER_PX = 80;
+const ITEMS = [{ label: 'Home', href: '/' }, ...NAV_ITEMS];
 
-const Logo = () => (
-  <Link href="/" className="text-lg font-semibold tracking-tight">
-    Sajib<span className="text-primary">.</span>
-  </Link>
-);
+const noSubscribe = () => () => {};
 
-export default function Navbar() {
+/**
+ * The current path. The 404 page is built once for every unknown address, so
+ * its HTML carries another path: hydrate with that one, then switch.
+ */
+function usePath() {
   const pathname = usePathname();
-  const headerRef = useRef<HTMLElement>(null);
-  const [hidden, setHidden] = useState(false);
-  // Remembering the page the menu was opened on closes it on any page change,
-  // including the back button.
-  const [menuPage, setMenuPage] = useState<string | null>(null);
+  return useSyncExternalStore(
+    noSubscribe,
+    () => pathname,
+    () =>
+      typeof document === 'undefined'
+        ? pathname
+        : (document.querySelector<HTMLElement>('header[data-path]')?.dataset
+            .path ?? pathname),
+  );
+}
 
-  useScrollLock(menuPage === pathname);
+/** The logo on the left leads home, the pages are on the right. */
+export default function Navbar() {
+  const pathname = usePath();
+  const router = useRouter();
+  const { terminalOpen } = useUI();
 
+  // Number keys open the pages, as they did with the dock.
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (Math.abs(y - last) < 4) return;
-      // Never hide a control that has the keyboard's focus.
-      const focused = headerRef.current?.querySelector(':focus-visible');
-      setHidden(!focused && y > last && y > HIDE_AFTER_PX);
-      last = y;
+    const onKey = (e: KeyboardEvent) => {
+      if (terminalOpen || e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((e.target as HTMLElement).closest('input, textarea, select')) return;
+      const item = ITEMS[Number(e.key) - 1];
+      if (item) router.push(item.href);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const current = (href: string) =>
-    isActive(pathname, href) ? ('page' as const) : undefined;
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [router, terminalOpen]);
 
   return (
-    <header
-      ref={headerRef}
-      onFocus={() => setHidden(false)}
-      className={cn(
-        'sticky top-0 z-50 border-b bg-background/90 backdrop-blur-sm transition-transform duration-300 motion-reduce:transition-none',
-        hidden && '-translate-y-full',
-      )}
-    >
-      <nav aria-label="Main" className="page flex h-16 items-center gap-8">
-        <Logo />
-        <div className="ml-auto hidden items-center gap-1 min-[760px]:flex">
-          {NAV_ITEMS.slice(0, -1).map(({ label, href }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={current(href)}
-              className="rounded-md px-3 py-2 text-[15px] text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-primary aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-        <div className="flex items-center gap-2 max-[759px]:ml-auto">
-          <Button asChild>
-            <Link href="/contact" aria-current={current('/contact')}>
-              Contact
-            </Link>
-          </Button>
-          <Dialog.Root
-            open={menuPage === pathname}
-            onOpenChange={(open) => setMenuPage(open ? pathname : null)}
-          >
-            <Dialog.Trigger asChild>
-              <Button
-                variant="ghost"
-                aria-label="Open menu"
-                className="size-11 min-[760px]:hidden"
-              >
-                <Menu className="size-5" />
-              </Button>
-            </Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Content
-                aria-describedby={undefined}
-                className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background"
-              >
-                <Dialog.Title className="sr-only">Menu</Dialog.Title>
-                <div className="page flex h-16 w-full shrink-0 items-center justify-between border-b">
-                  <Logo />
-                  <Dialog.Close asChild>
-                    <Button
-                      variant="ghost"
-                      aria-label="Close menu"
-                      className="size-11"
-                    >
-                      <X className="size-5" />
-                    </Button>
-                  </Dialog.Close>
-                </div>
-                <ul className="page w-full py-4">
-                  {NAV_ITEMS.map(({ label, href }) => (
-                    <li key={href} className="border-b">
-                      <Link
-                        href={href}
-                        aria-current={current(href)}
-                        onClick={() => setMenuPage(null)}
-                        className="block py-4 text-2xl font-medium aria-[current=page]:text-primary"
-                      >
-                        {label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </Dialog.Content>
-            </Dialog.Portal>
-          </Dialog.Root>
+    <header data-path={pathname} className="fixed inset-x-0 top-0 z-50">
+      {/* The page fades out behind the bar, so its text stays readable. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/80 to-transparent [mask-image:linear-gradient(#000_60%,transparent)] backdrop-blur-md"
+      />
+      <nav
+        aria-label="Main"
+        className="relative mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 pt-3 text-sm md:px-10"
+      >
+        <Link
+          href="/"
+          aria-label="shahadathhs, home"
+          className="flex h-11 items-center"
+        >
+          <Logo />
+        </Link>
+        <div className="flex shrink-0 items-center gap-6">
+          <ul className="hidden items-center gap-6 md:flex">
+            {NAV_ITEMS.map(({ label, href }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={isActive(pathname, href) ? 'page' : undefined}
+                  className="flex h-11 items-center text-white/80 underline-offset-8 hover:text-white aria-[current]:font-bold aria-[current]:text-white aria-[current]:underline"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <QuickMenu pages={ITEMS} />
         </div>
       </nav>
     </header>

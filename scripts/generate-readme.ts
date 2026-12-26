@@ -42,7 +42,7 @@ const shield = (
 const socialMeta: Record<string, { logo?: string; color: string }> = {
   LinkedIn: { logo: 'linkedin', color: '0A66C2' },
   GitHub: { logo: 'github', color: '181717' },
-  X: { logo: 'x', color: '000000' },
+  'Twitter (X)': { logo: 'x', color: '000000' },
   Medium: { logo: 'medium', color: '000000' },
   LeetCode: { logo: 'leetcode', color: 'FFA116' },
 };
@@ -64,7 +64,14 @@ push(`![Shahadath Banner](${BANNER})`, '');
 push(`# ${heroData.name}`, '');
 push(`### ${heroData.role} · ${heroData.location}`, '');
 
-push(heroData.headline, '');
+const typingLines = heroData.typewriterWords
+  .join(';')
+  .replace(/ /g, '+')
+  .replace(/&/g, '%26');
+push(
+  `![Typing SVG](https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&size=14&duration=4000&pause=1000&color=000000&center=true&vCenter=true&width=600&lines=${typingLines})`,
+  '',
+);
 push(
   socialLinks.map((s) => socialBadge(s)).join('\n'),
   '',
@@ -80,7 +87,12 @@ push(
 /* ------------------------------ About ----------------------------- */
 push('## 🧠 About Me', '');
 for (const p of aboutParagraphs) push(p, '');
-push('---', '');
+push(
+  heroData.quickStats.map((q) => `**${q.value}** · ${q.label}`).join('  •  '),
+  '',
+  '---',
+  '',
+);
 
 /* ------------------------------ Skills ---------------------------- */
 push('## 🛠️ Skills', '');

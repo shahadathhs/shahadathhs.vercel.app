@@ -1,54 +1,76 @@
-import PageHeader from '@/components/layout/PageHeader';
-import StackCards from '@/components/motion/StackCards';
-import { Button } from '@/components/ui/button';
+import Chapter from '@/components/story/Chapter';
+import Lines, { jobId, jobLines } from '@/components/story/Lines';
+import { Penguin } from '@/components/story/Neofetch';
+import Onward from '@/components/story/Onward';
+import Page from '@/components/story/Page';
 import { experienceData } from '@/constant/experienceData';
 import { heroData } from '@/constant/heroData';
 import { pageMetadata } from '@/lib/metadata';
 
-const intro =
-  'Backend and full stack work on CRM platforms, payments, logistics and content systems.';
-
 export const metadata = pageMetadata({
-  title: 'Experience',
-  description: intro,
+  title: 'Back end and full stack experience',
+  description:
+    'Where Shahadath Hossen Sajib has worked: Digital Pylot, Softvence Agency and Monster Studio. AI features, payments, logistics and content systems.',
   path: '/experience',
 });
 
 export default function ExperiencePage() {
   return (
-    <div className="page pb-24">
-      <PageHeader title="Experience" intro={intro} />
-      <StackCards>
-        {experienceData.map((job) => (
-          <div
-            key={job.company}
-            className="grid gap-6 p-6 sm:p-10 md:grid-cols-[1fr_2fr] md:gap-12"
+    <Page>
+      <Chapter
+        as="h1"
+        command="uptime --log"
+        title="Three shops, a lot of shipped services."
+        aside={<Lines items={jobLines} />}
+      >
+        <p>
+          <a
+            href={heroData.resumeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="button"
           >
-            <div>
-              <h2 className="text-3xl">{job.company}</h2>
-              <p className="mt-2 text-lg">{job.designation}</p>
-              <p className="mt-3 font-mono text-sm text-muted-foreground">
-                {job.title}
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {job.location}
-              </p>
-            </div>
-            <ul className="max-w-[65ch] list-disc space-y-3 pl-5 text-lg leading-relaxed marker:text-primary">
+            View resume
+          </a>
+        </p>
+      </Chapter>
+      {experienceData.map((job) => (
+        <Chapter
+          key={job.company}
+          command={`git log --since="${job.title.split(' - ')[0]}"`}
+          title={job.company}
+          id={jobId(job.company)}
+          detail={
+            <ul className="lines text-white/85">
               {job.responsibilities.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </div>
-        ))}
-      </StackCards>
-      <div className="pt-14">
-        <Button asChild size="lg" variant="outline">
-          <a href={heroData.resumeLink} target="_blank" rel="noreferrer">
-            Read my resume
-          </a>
-        </Button>
-      </div>
-    </div>
+          }
+        >
+          <p className="text">
+            {job.designation}, {job.title}
+            <br />
+            {job.location}
+          </p>
+          <p>
+            <a
+              href={job.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >
+              {job.link.label}
+            </a>
+          </p>
+        </Chapter>
+      ))}
+      <Onward
+        href="/about"
+        title="How I work, and with what."
+        label="Read about me"
+        aside={<Penguin />}
+      />
+    </Page>
   );
 }

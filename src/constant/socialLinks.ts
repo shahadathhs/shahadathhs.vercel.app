@@ -16,7 +16,7 @@ export const socialLinks = [
     color: 'text-neutral-900 dark:text-white',
   },
   {
-    name: 'X',
+    name: 'Twitter (X)',
     href: 'https://x.com/shahadathhs',
     icon: IconBrandX,
     color: 'text-black dark:text-white',

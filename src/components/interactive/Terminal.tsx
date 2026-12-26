@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Terminal as TerminalIcon, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useScrollLock } from '@/components/motion/SmoothScroll';
 import { useUI } from '@/context/ui-context';
@@ -21,13 +20,13 @@ import {
 } from '@/lib/portfolio-shell';
 
 const TONE: Record<Tone, string> = {
-  plain: 'text-foreground',
-  muted: 'text-muted-foreground',
-  error: 'text-red-400',
-  ok: 'text-emerald-400',
-  accent: 'text-cyan-400',
-  dir: 'font-semibold text-blue-400',
-  cmd: 'text-amber-300',
+  plain: 'text-white',
+  muted: 'text-white/80',
+  error: 'text-red-300',
+  ok: 'font-bold text-white',
+  accent: 'text-white',
+  dir: 'font-bold text-white',
+  cmd: 'font-bold text-white',
 };
 
 function Segs({ segs }: { segs: Seg[] }) {
@@ -40,7 +39,7 @@ function Segs({ segs }: { segs: Seg[] }) {
             href={seg.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${TONE[seg.tone ?? 'accent']} underline decoration-cyan-400/40 underline-offset-2 hover:decoration-cyan-400`}
+            className={`${TONE[seg.tone ?? 'accent']} underline decoration-white/45 underline-offset-4 hover:decoration-white`}
           >
             {seg.text}
           </a>
@@ -63,16 +62,16 @@ function Prompt({
 }) {
   return (
     <span className="shrink-0">
-      <span className="text-emerald-400">{who}</span>
-      <span className="text-muted-foreground">:</span>
-      <span className="text-blue-400">{path}</span>
-      <span className="text-foreground">$</span>
+      <span className="font-bold text-white">{who}</span>
+      <span className="text-white/80">:</span>
+      <span className="text-white/80">{path}</span>
+      <span className="text-white">$</span>
     </span>
   );
 }
 
 export default function Terminal() {
-  const { terminalOpen, closeTerminal } = useUI();
+  const { terminalOpen, closeTerminal, openPetPanel } = useUI();
   const router = useRouter();
   useScrollLock(terminalOpen);
   const [lines, setLines] = useState<Line[]>([]);
@@ -192,6 +191,10 @@ export default function Terminal() {
     if (result.openUrl) {
       window.open(result.openUrl, '_blank', 'noopener,noreferrer');
     }
+    if (result.openPet) {
+      closeTerminal();
+      openPetPanel();
+    }
     if (result.navigate) {
       router.push(result.navigate);
       closeTerminal();
@@ -292,8 +295,6 @@ export default function Terminal() {
         setHistIndex(idx);
         setInput(history[idx]);
       }
-    } else if (e.key === 'Escape') {
-      closeTerminal();
     }
   };
 
@@ -314,52 +315,43 @@ export default function Terminal() {
         win === 'min'
           ? 'items-end justify-center'
           : 'items-center justify-center'
-      } bg-black/80`}
+      } bg-black/40`}
       onClick={closeTerminal}
     >
       <div
         role="dialog"
         aria-label="Terminal"
         onClick={(e) => e.stopPropagation()}
-        className={`flex flex-col overflow-hidden rounded-lg border bg-background shadow-lg ${frame}`}
+        onKeyDown={(e) => e.key === 'Escape' && closeTerminal()}
+        className={`flex flex-col overflow-hidden glass ${frame}`}
       >
-        <div className="flex items-center gap-2 border-b border-border px-4 py-2">
-          <button
-            type="button"
-            aria-label="Close"
-            title="Close"
-            onClick={closeTerminal}
-            className="h-3 w-3 cursor-pointer rounded-full bg-red-500/90 hover:bg-red-400"
-          />
-          <button
-            type="button"
-            aria-label={win === 'min' ? 'Restore' : 'Minimize'}
-            title={win === 'min' ? 'Restore' : 'Minimize'}
-            onClick={() => setWin((w) => (w === 'min' ? 'normal' : 'min'))}
-            className="h-3 w-3 cursor-pointer rounded-full bg-yellow-500/90 hover:bg-yellow-400"
-          />
-          <button
-            type="button"
-            aria-label={win === 'max' ? 'Restore' : 'Maximize'}
-            title={win === 'max' ? 'Restore' : 'Maximize'}
-            onClick={() =>
-              setWin((w) =>
-                w === 'max' ? 'normal' : w === 'min' ? 'normal' : 'max',
-              )
-            }
-            className="h-3 w-3 cursor-pointer rounded-full bg-green-500/90 hover:bg-green-400"
-          />
-          <span className="ml-2 flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-            <TerminalIcon className="h-3.5 w-3.5" />
-            {who}:{path}, ssh
+        <div className="flex items-center gap-6 border-b border-white/25 px-5 py-3 text-sm">
+          <span className="mr-auto min-w-0 truncate">
+            <span className="font-bold text-white">{who}</span>
+            <span className="text-white/80">:{path}</span>
           </span>
           <button
             type="button"
-            onClick={closeTerminal}
-            aria-label="Close terminal"
-            className="ml-auto cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
+            onClick={() => setWin((w) => (w === 'min' ? 'normal' : 'min'))}
+            className="link hidden cursor-pointer sm:block"
           >
-            <X className="h-4 w-4" />
+            {win === 'min' ? 'Restore' : 'Minimize'}
+          </button>
+          {win !== 'min' && (
+            <button
+              type="button"
+              onClick={() => setWin((w) => (w === 'max' ? 'normal' : 'max'))}
+              className="link hidden cursor-pointer sm:block"
+            >
+              {win === 'max' ? 'Shrink' : 'Expand'}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={closeTerminal}
+            className="link cursor-pointer"
+          >
+            Close
           </button>
         </div>
 
@@ -367,14 +359,14 @@ export default function Terminal() {
           <div
             ref={bodyRef}
             data-lenis-prevent
-            className="flex-1 overflow-y-auto whitespace-pre-wrap break-words p-4 font-mono text-sm leading-relaxed"
+            className="flex-1 overflow-y-auto whitespace-pre-wrap break-words p-5 font-mono text-sm leading-relaxed"
           >
             {lines.map((line, i) => {
               if (line.kind === 'in') {
                 return (
                   <div key={i} className="flex flex-wrap items-baseline gap-2">
                     <Prompt path={line.path} who={line.who} />
-                    <span className="text-foreground">{line.cmd}</span>
+                    <span className="text-white">{line.cmd}</span>
                   </div>
                 );
               }
@@ -384,28 +376,28 @@ export default function Terminal() {
                     key={i}
                     className="my-2 flex flex-col gap-4 sm:flex-row sm:items-start"
                   >
-                    <pre className="shrink-0 text-cyan-400">{NEOFETCH_ART}</pre>
+                    <pre className="shrink-0 text-white">{NEOFETCH_ART}</pre>
                     <div className="min-w-0">
-                      <div className="font-semibold text-emerald-400">
+                      <div className="font-bold text-white">
                         sajib@portfolio
                       </div>
-                      <div className="mb-2 text-muted-foreground">
-                        ----------------
-                      </div>
+                      <div className="mb-2 text-white/80">----------------</div>
                       {stats.map((row) => (
                         <div key={row.key} className="flex flex-wrap gap-2">
-                          <span className="text-cyan-400">{row.key}:</span>
+                          <span className="font-bold text-white">
+                            {row.key}:
+                          </span>
                           {row.value.startsWith('http') ? (
                             <a
                               href={row.value}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-foreground underline decoration-cyan-400/40 hover:decoration-cyan-400"
+                              className="text-white underline decoration-white/45 underline-offset-4 hover:decoration-white"
                             >
                               {row.value.replace(/^https?:\/\//, '')}
                             </a>
                           ) : (
-                            <span className="text-foreground">{row.value}</span>
+                            <span className="text-white">{row.value}</span>
                           )}
                         </div>
                       ))}
@@ -433,7 +425,7 @@ export default function Terminal() {
                 spellCheck={false}
                 autoComplete="off"
                 autoCapitalize="off"
-                className="flex-1 bg-transparent font-mono text-sm text-foreground outline-none"
+                className="flex-1 bg-transparent font-mono text-sm text-white outline-none"
                 aria-label="Terminal input"
               />
             </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SITE_NAME, absoluteUrl } from '@/constant/site';
+import { SITE_NAME, USERNAME, absoluteUrl } from '@/constant/site';
 
 type PageMeta = {
   title: string;
@@ -14,7 +14,7 @@ export function pageMetadata({
   title,
   description,
   path,
-  image = '/opengraph-image',
+  image = '/share.jpg',
 }: PageMeta): Metadata {
   const url = absoluteUrl(path);
   return {
@@ -32,8 +32,8 @@ export function pageMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      site: '@shahadathhs',
-      creator: '@shahadathhs',
+      site: `@${USERNAME}`,
+      creator: `@${USERNAME}`,
       title,
       description,
       images: [image],

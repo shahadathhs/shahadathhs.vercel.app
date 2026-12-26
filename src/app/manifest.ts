@@ -1,22 +1,60 @@
 import type { MetadataRoute } from 'next';
-import { NAV_ITEMS } from '@/constant/navigationLinks';
-import { SITE_NAME } from '@/constant/site';
+import { SITE_DESCRIPTION, SITE_NAME, USERNAME } from '@/constant/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${SITE_NAME} | Full Stack Engineer`,
-    short_name: 'Sajib',
-    description:
-      'Full stack engineer in Dhaka, Bangladesh. Projects, experience and writing.',
+    short_name: USERNAME,
+    description: SITE_DESCRIPTION,
     start_url: '/',
     display: 'standalone',
-    background_color: '#0b0f0e',
-    theme_color: '#0b0f0e',
+    background_color: '#0a0a0a',
+    theme_color: '#0a0a0a',
+    orientation: 'portrait-primary',
+    categories: ['technology', 'developer', 'portfolio', 'engineering'],
     lang: 'en-US',
+    dir: 'ltr',
     icons: [
-      { src: '/icon', sizes: '32x32', type: 'image/png' },
-      { src: '/logo.png', sizes: '304x233', type: 'image/png' },
+      {
+        src: '/icon/192',
+        sizes: '192x192',
+        type: 'image/png',
+        purpose: 'any',
+      },
+      {
+        src: '/icon/512',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'any',
+      },
+      {
+        src: '/apple-icon',
+        sizes: '180x180',
+        type: 'image/png',
+        purpose: 'maskable',
+      },
     ],
-    shortcuts: NAV_ITEMS.map(({ label, href }) => ({ name: label, url: href })),
+    shortcuts: [
+      {
+        name: 'About',
+        short_name: 'About',
+        url: '/about',
+      },
+      {
+        name: 'Experience',
+        short_name: 'Experience',
+        url: '/experience',
+      },
+      {
+        name: 'Work',
+        short_name: 'Work',
+        url: '/work',
+      },
+      {
+        name: 'Contact',
+        short_name: 'Contact',
+        url: '/contact',
+      },
+    ],
   };
 }

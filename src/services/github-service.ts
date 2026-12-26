@@ -10,7 +10,9 @@ export interface GithubStatsData {
   summary: {
     total: number;
     current_streak: number;
+    current_streak_range?: [string | null, string | null];
     longest_streak: number;
+    longest_streak_range?: [string | null, string | null];
     best_day: { date: string | null; count: number };
   };
   weeks: StatsDay[][];

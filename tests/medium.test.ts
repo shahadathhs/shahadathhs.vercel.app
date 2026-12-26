@@ -7,11 +7,11 @@ const reply = (body: string, status = 200) =>
 const item = (n: number) =>
   `<item><title><![CDATA[Post ${n}]]></title><link>https://medium.com/p/${n}?source=rss</link><pubDate>Tue, 01 Dec 2026 10:00:00 GMT</pubDate></item>`;
 
-test('reads posts, newest five, tracking removed', async () => {
+test('reads posts, newest ten, tracking removed', async () => {
   const posts = await getMediumPosts(
-    reply([1, 2, 3, 4, 5, 6].map(item).join('')),
+    reply(Array.from({ length: 12 }, (_, i) => item(i + 1)).join('')),
   );
-  assert.equal(posts.length, 5);
+  assert.equal(posts.length, 10);
   assert.equal(posts[0].link, 'https://medium.com/p/1');
 });
 
@@ -38,5 +38,5 @@ test('excerpts read as plain text and end on a whole word', async () => {
   const [{ contentSnippet }] = await getMediumPosts(reply(post));
   assert.match(contentSnippet, /^Tom & Jerry, he’s servers/);
   assert.match(contentSnippet, /servers…$/);
-  assert.ok(contentSnippet.length <= 221);
+  assert.ok(contentSnippet.length <= 351);
 });

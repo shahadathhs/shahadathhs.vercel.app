@@ -1,25 +1,25 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
-import PageHeader from '@/components/layout/PageHeader';
-import { Button } from '@/components/ui/button';
-
-export const metadata: Metadata = { title: 'Page not found' };
+import Chapter from '@/components/story/Chapter';
+import { Penguin } from '@/components/story/Neofetch';
+import Page from '@/components/story/Page';
 
 export default function NotFound() {
   return (
-    <div className="page pb-24">
-      <PageHeader
-        title="This page does not exist."
-        intro="The link may be old, or the address may have a typo."
-      />
-      <div className="flex flex-wrap gap-3">
-        <Button asChild size="lg">
-          <Link href="/work">See my work</Link>
-        </Button>
-        <Button asChild size="lg" variant="outline">
-          <Link href="/">Home page</Link>
-        </Button>
-      </div>
-    </div>
+    <Page>
+      <Chapter
+        as="h1"
+        scene
+        aside={<Penguin />}
+        command="cd ./this-page"
+        title="No such file or directory."
+      >
+        <p className="text">This page does not exist, or it has moved.</p>
+        <p>
+          <Link href="/" className="button">
+            Go home
+          </Link>
+        </p>
+      </Chapter>
+    </Page>
   );
 }

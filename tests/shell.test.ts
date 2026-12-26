@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { COMMANDS, HOME, runCommand } from '../src/lib/portfolio-shell';
+import { HOME, runCommand } from '../src/lib/portfolio-shell';
 
 test('open goes to pages and projects', () => {
   assert.equal(runCommand('open work', HOME).navigate, '/work');
@@ -10,8 +10,8 @@ test('open goes to pages and projects', () => {
   assert.equal(runCommand('open nope', HOME).navigate, undefined);
 });
 
-test('pet is gone, private repo is not linked', () => {
-  assert.ok(!(COMMANDS as readonly string[]).includes('pet'));
+test('pet opens the companion, private repo is not linked', () => {
+  assert.equal(runCommand('pet', HOME).openPet, true);
   assert.doesNotMatch(
     JSON.stringify(runCommand('projects', HOME)),
     /shahadathhs\/khelar-jhuli/,

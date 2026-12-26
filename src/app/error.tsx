@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
-import PageHeader from '@/components/layout/PageHeader';
-import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import Chapter from '@/components/story/Chapter';
+import Page from '@/components/story/Page';
 
 export default function ErrorPage({
   error,
@@ -16,20 +17,20 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <div className="page pb-24">
-      <PageHeader
-        title="This page failed to load."
-        intro="Try again. If it keeps failing, the rest of the site should still work."
-      />
-      <div className="flex flex-wrap gap-3">
-        <Button size="lg" onClick={reset}>
-          Try again
-        </Button>
-        {/* A full page load, so a broken client state is thrown away. */}
-        <Button asChild size="lg" variant="outline">
-          <a href="/work">See my work</a>
-        </Button>
-      </div>
-    </div>
+    <Page>
+      <Chapter as="h1" scene command="echo $?" title="This page crashed.">
+        <p className="text">
+          Try it again. If it keeps failing, start from home.
+        </p>
+        <div className="flex items-center gap-6">
+          <button type="button" onClick={reset} className="button">
+            Try again
+          </button>
+          <Link href="/" className="link">
+            Go home
+          </Link>
+        </div>
+      </Chapter>
+    </Page>
   );
 }

@@ -1,74 +1,72 @@
-import PageHeader from '@/components/layout/PageHeader';
-import { Button } from '@/components/ui/button';
+import Chapter from '@/components/story/Chapter';
+import Lines, { profileLines } from '@/components/story/Lines';
+import Onward from '@/components/story/Onward';
+import Page from '@/components/story/Page';
+import Rows from '@/components/story/Rows';
 import { pageMetadata } from '@/lib/metadata';
 import { getMediumPosts } from '@/services/medium-service';
-
-const MEDIUM_URL = 'https://medium.com/@shahadathhs';
-
-const intro =
-  'Articles on backend engineering, deployment and AI, published on Medium.';
 
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  title: 'Writing',
-  description: intro,
+  title: 'Articles on backend engineering',
+  description:
+    'Articles by Shahadath Hossen Sajib on backend architecture, API design, servers and AI in real products. Published on Medium.',
   path: '/writing',
 });
 
-const formatDate = (pubDate: string) => {
-  const date = new Date(pubDate);
-  return Number.isNaN(date.getTime())
-    ? ''
-    : date.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-        timeZone: 'UTC',
-      });
-};
+const date = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 
 export default async function WritingPage() {
   const posts = await getMediumPosts();
   return (
-    <div className="page pb-28">
-      <PageHeader title="Writing" intro={intro} />
-      <ul>
-        {posts.map(({ title, link, pubDate, contentSnippet }) => (
-          <li
-            key={link}
-            className="group relative grid gap-3 border-t py-10 md:grid-cols-[1fr_4fr] md:gap-12"
+    <Page>
+      <Rows
+        intro={
+          <Chapter
+            as="h1"
+            command="tail -f thoughts.log"
+            title="Notes from past midnight."
           >
-            <p className="font-mono text-sm text-muted-foreground md:pt-2">
-              {formatDate(pubDate)}
+            <p className="text">
+              {posts.length
+                ? 'Long-form notes on backend architecture and API design.'
+                : 'Medium is not answering right now, so the articles could not be loaded.'}
             </p>
-            <div className="max-w-[65ch]">
-              <h2 className="text-2xl leading-snug sm:text-3xl sm:leading-snug">
-                <a
-                  href={link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="decoration-primary decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
-                >
-                  {title}
-                </a>
-              </h2>
-              <p className="mt-3 leading-relaxed text-pretty text-muted-foreground">
-                {contentSnippet}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div className={posts.length ? 'border-t pt-12' : ''}>
-        <Button asChild size="lg" variant="outline">
-          <a href={MEDIUM_URL} target="_blank" rel="noreferrer">
-            {posts.length
-              ? 'All articles on Medium'
-              : 'Read my articles on Medium'}
-          </a>
-        </Button>
-      </div>
-    </div>
+            <p>
+              <a
+                href="https://medium.com/@shahadathhs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link"
+              >
+                Everything on Medium
+              </a>
+            </p>
+          </Chapter>
+        }
+        as="h2"
+        items={posts.map((post) => ({
+          id: post.link.split('/').pop()?.split('?')[0] ?? post.link,
+          href: post.link,
+          title: post.title,
+          text: post.contentSnippet,
+          image: post.thumbnail || undefined,
+          meta: date(post.pubDate),
+        }))}
+      />
+      <Onward
+        href="/contact"
+        title="Have an idea? Let’s take it to production."
+        label="Contact me"
+        aside={<Lines items={profileLines} />}
+      />
+    </Page>
   );
 }

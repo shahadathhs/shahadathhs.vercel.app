@@ -1,19 +1,21 @@
-import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import PageHeader from '@/components/layout/PageHeader';
+import JsonLd from '@/components/layout/JsonLd';
 import CoverTransition from '@/components/motion/CoverTransition';
-import RiseHeading from '@/components/motion/RiseHeading';
-import { Button } from '@/components/ui/button';
-import ProjectFacts from '@/components/work/ProjectFacts';
+import Chapter from '@/components/story/Chapter';
+import Facts from '@/components/story/Facts';
+import LiveStatus from '@/components/story/LiveStatus';
+import Page from '@/components/story/Page';
 import {
   getProject,
   nextProject,
   projects,
   type Shot,
 } from '@/constant/projects';
+import { SITE_NAME } from '@/constant/site';
 import { pageMetadata } from '@/lib/metadata';
+import { projectData } from '@/lib/structured-data';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,144 +27,187 @@ export async function generateMetadata({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) return {};
   return pageMetadata({
-    title: project.name,
-    description: project.summary,
+    title: `${project.name}: ${project.kind}`,
+    description: `${project.summary} Designed and built by ${SITE_NAME}.`,
     path: `/work/${project.slug}`,
     image: project.cover.src,
   });
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+const isPhone = (shot: Shot) => shot.height > shot.width;
+
+function Figure({ shot, className }: { shot: Shot; className?: string }) {
   return (
-    <section className="grid gap-6 py-12 md:grid-cols-[1fr_2fr] md:gap-12">
-      <RiseHeading text={title} className="text-2xl sm:text-3xl" />
-      <div className="max-w-[65ch] text-lg leading-relaxed">{children}</div>
-    </section>
+    <figure className={className}>
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        width={shot.width}
+        height={shot.height}
+        sizes={isPhone(shot) ? '240px' : '(min-width: 1024px) 940px, 100vw'}
+        className="w-full rounded-md"
+      />
+      <figcaption className="mt-3 text-sm text-white/80">{shot.alt}</figcaption>
+    </figure>
   );
 }
 
-const isPhone = (shot: Shot) => shot.height > shot.width;
+/** Wide pictures in pairs, an odd one first and full width, then phones. */
+function Gallery({ shots }: { shots: Shot[] }) {
+  const wide = shots.filter((shot) => !isPhone(shot));
+  const phones = shots.filter(isPhone);
+  const cells = wide.length + (phones.length ? 1 : 0);
+  return (
+    <div className="grid items-start gap-x-14 gap-y-10 pt-3 lg:grid-cols-2">
+      {wide.map((shot, i) => (
+        <Figure
+          key={shot.src}
+          shot={shot}
+          className={cells % 2 && i === 0 ? 'lg:col-span-2' : undefined}
+        />
+      ))}
+      {phones.length > 0 && (
+        <div className="grid max-w-lg grid-cols-2 gap-5 md:gap-8">
+          {phones.map((shot) => (
+            <Figure key={shot.src} shot={shot} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default async function ProjectPage({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
 
-  const { name, summary, intro, links, repo, cover, shots } = project;
-  const actions = repo
-    ? [...links, { label: 'Source code', href: repo }]
-    : links;
-  const wideShots = shots.filter((s) => !isPhone(s));
-  const phoneShots = shots.filter(isPhone);
-  const next = nextProject(project.slug);
+  const { slug, name, intro, links, repo, cover, shots } = project;
+  const next = nextProject(slug);
 
   return (
-    <article className="page pb-20">
-      <PageHeader title={name} intro={summary} />
-      <div className="-mt-4 mb-12 flex flex-wrap gap-3">
-        {actions.map(({ label, href }, i) => (
-          <Button
-            key={href}
-            asChild
-            size="lg"
-            variant={i === 0 ? 'default' : 'outline'}
-          >
-            <a href={href} target="_blank" rel="noreferrer">
+    <Page>
+      <JsonLd data={projectData(project)} />
+      <Chapter
+        as="h1"
+        command={`cd ~/deployed/${slug}`}
+        title={name}
+        aside={
+          <CoverTransition slug={slug}>
+            <Image
+              src={cover.src}
+              alt={cover.alt}
+              width={cover.width}
+              height={cover.height}
+              sizes="(min-width: 768px) 520px, 100vw"
+              priority
+              className="shot"
+            />
+          </CoverTransition>
+        }
+      >
+        <p className="text">{intro}</p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+          {links.map(({ label, href }, i) => (
+            <a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={i === 0 ? 'button' : 'link'}
+            >
               {label}
             </a>
-          </Button>
-        ))}
-      </div>
-      <CoverTransition slug={project.slug}>
-        <Image
-          src={cover.src}
-          alt={cover.alt}
-          width={cover.width}
-          height={cover.height}
-          sizes="(min-width: 1216px) 1152px, 100vw"
-          priority
-          className="mb-14 w-full rounded-lg border"
-        />
-      </CoverTransition>
-      <ProjectFacts project={project} />
+          ))}
+          {repo && (
+            <a
+              href={repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >
+              Source code
+            </a>
+          )}
+        </div>
+      </Chapter>
 
-      <div className="divide-y">
-        <Section title="Overview">
-          <p>{intro}</p>
-        </Section>
-        {project.problem && (
-          <Section title="The problem">
-            <p>{project.problem}</p>
-          </Section>
-        )}
-        <Section title="What I built">
-          <ul className="list-disc space-y-3 pl-5 marker:text-primary">
+      {project.problem && (
+        <Chapter
+          command="cat PROBLEM.md"
+          title="Why I made it"
+          detail={<p className="text">{project.problem}</p>}
+        />
+      )}
+
+      <Chapter
+        command="git log --oneline"
+        title="What I built"
+        detail={
+          <ul className="lines text-white/85">
             {project.built.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </Section>
-        {project.decisions && (
-          <Section title="Engineering decisions">
-            <div className="space-y-8">
-              {project.decisions.map(({ title, body }) => (
-                <div key={title}>
-                  <h3 className="text-xl">{title}</h3>
-                  <p className="mt-2 text-muted-foreground">{body}</p>
-                </div>
-              ))}
-            </div>
-          </Section>
-        )}
-        {project.runs && (
-          <Section title="How it runs">
-            <p>{project.runs}</p>
-          </Section>
-        )}
-      </div>
+        }
+      />
 
-      {shots.length > 0 && (
-        <section aria-label="Screenshots" className="space-y-10 pt-4">
-          {wideShots.map((shot) => (
-            <figure key={shot.src}>
-              <Image
-                {...shot}
-                alt={shot.alt}
-                sizes="(min-width: 1216px) 1152px, 100vw"
-                className="w-full rounded-lg border"
-              />
-              <figcaption className="mt-3 text-muted-foreground">
-                {shot.alt}
-              </figcaption>
-            </figure>
-          ))}
-          {phoneShots.length > 0 && (
-            <div className="flex flex-wrap gap-8">
-              {phoneShots.map((shot) => (
-                <figure key={shot.src} className="w-[min(19rem,100%)]">
-                  <Image
-                    {...shot}
-                    alt={shot.alt}
-                    sizes="304px"
-                    className="w-full rounded-2xl border"
-                  />
-                  <figcaption className="mt-3 text-muted-foreground">
-                    {shot.alt}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
-        </section>
+      {project.decisions && (
+        <Chapter
+          command="cat DECISIONS.md"
+          title="How I decided"
+          detail={
+            <Facts items={project.decisions.map((d) => [d.title, d.body])} />
+          }
+        />
       )}
 
-      <nav aria-label="Next project" className="mt-20 border-t pt-10">
-        <Link href={`/work/${next.slug}`} className="group block">
-          <span className="text-muted-foreground">Next project</span>
-          <span className="mt-1 block text-4xl font-semibold tracking-tight decoration-primary decoration-2 underline-offset-8 group-hover:underline sm:text-5xl">
-            {next.name}
-          </span>
-        </Link>
-      </nav>
-    </article>
+      <Chapter
+        command={`stat ${slug}`}
+        title="Where it stands"
+        detail={
+          <Facts
+            items={[
+              ['Answering', <LiveStatus key="live" url={links[0].href} />],
+              ['State', project.status],
+              ['Runs on', project.platforms.join(', ')],
+              ['Built with', project.stack.join(', ')],
+              ...(project.runs
+                ? [['Hosting', project.runs] as [string, string]]
+                : []),
+            ]}
+          />
+        }
+      />
+
+      {shots.length > 0 && (
+        <Chapter command="open screenshots/" title="A closer look">
+          <Gallery shots={shots} />
+        </Chapter>
+      )}
+
+      <Chapter
+        command={`cd ../${next.slug}`}
+        title={next.name}
+        aside={
+          <Link href={`/work/${next.slug}`} tabIndex={-1} aria-hidden>
+            <Image
+              src={next.cover.src}
+              alt=""
+              width={next.cover.width}
+              height={next.cover.height}
+              sizes="(min-width: 768px) 520px, 100vw"
+              className="shot"
+            />
+          </Link>
+        }
+      >
+        <p className="text">{next.summary}</p>
+        <p>
+          <Link href={`/work/${next.slug}`} className="link" rel="next">
+            Next project
+          </Link>
+        </p>
+      </Chapter>
+    </Page>
   );
 }

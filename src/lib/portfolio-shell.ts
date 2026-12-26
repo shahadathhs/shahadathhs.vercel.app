@@ -32,6 +32,7 @@ export type ShellResult = {
   openUrl?: string;
   /** A page of this site. */
   navigate?: string;
+  openPet?: boolean;
 };
 
 /** Public repository, or the project's own page when the code is private. */
@@ -61,7 +62,7 @@ const DIRS = new Set(['/', '/home', HOME, `${HOME}/projects`]);
 const fileBody = (path: string): string | null => {
   switch (path) {
     case `${HOME}/about`:
-      return heroData.intro;
+      return heroData.tagline;
     case `${HOME}/skills`:
       return skills
         .map((s) => `${s.title}: ${s.description.join(', ')}`)
@@ -268,6 +269,7 @@ export const HELP_LINES: Line[] = [
   github        open GitHub
   linkedin      open LinkedIn
   blog          open Medium
+  pet           companion settings
   echo          print text
   date          current date
   uname         OS name
@@ -306,8 +308,9 @@ export const neofetchStats = (): { key: string; value: string }[] => [
   { key: 'Shell', value: 'zsh' },
   { key: 'Role', value: heroData.role },
   { key: 'Location', value: heroData.location },
-  { key: 'Focus', value: 'Full stack apps, microservices & AI' },
-  { key: 'Stack', value: 'React · Next.js · NestJS · TypeScript · Python' },
+  { key: 'Focus', value: 'Products, from idea to production' },
+  { key: 'Stack', value: 'TypeScript, Python, NestJS, FastAPI, Next.js' },
+  { key: 'Uptime', value: `${heroData.quickStats[0]?.value ?? '2+'} years` },
   { key: 'GitHub', value: heroData.githubLink },
 ];
 
@@ -362,6 +365,7 @@ export const COMMANDS = [
   'github',
   'linkedin',
   'blog',
+  'pet',
   'echo',
   'date',
   'uname',
@@ -386,10 +390,10 @@ export function runCommand(raw: string, cwd: string): ShellResult {
   if (name === 'pwd') return { lines: out(cwd, 'plain') };
   if (name === 'whoami') {
     return {
-      lines: out(`${heroData.name} | ${heroData.role}\n${heroData.intro}`),
+      lines: out(`${heroData.name} | ${heroData.role}\n${heroData.tagline}`),
     };
   }
-  if (name === 'about') return { lines: out(heroData.intro) };
+  if (name === 'about') return { lines: out(heroData.tagline) };
   if (name === 'skills') {
     return {
       lines: out(
@@ -470,6 +474,10 @@ export function runCommand(raw: string, cwd: string): ShellResult {
       openUrl: 'https://medium.com/@shahadathhs',
     };
   }
+  if (name === 'pet') {
+    return { lines: out('Opening companion settings...', 'ok'), openPet: true };
+  }
+
   if (name === 'ls') {
     const target = resolvePath(cwd, args[0]);
     const entries = listDir(target);
