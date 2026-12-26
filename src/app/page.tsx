@@ -3,6 +3,7 @@ import LegacyHash from '@/components/layout/LegacyHash';
 import JobScene from '@/components/scene/JobScene';
 import TraceScene from '@/components/scene/TraceScene';
 import Chapter from '@/components/story/Chapter';
+import Facts from '@/components/story/Facts';
 import Hero from '@/components/story/Hero';
 import Lines, { profileLines } from '@/components/story/Lines';
 import Page from '@/components/story/Page';
@@ -10,6 +11,7 @@ import ProjectRows from '@/components/story/ProjectRows';
 import Reach from '@/components/story/Reach';
 import Link from 'next/link';
 import { projects } from '@/constant/projects';
+import { skills } from '@/constant/skillsData';
 import { SITE_DESCRIPTION, SITE_NAME } from '@/constant/site';
 import { pageMetadata } from '@/lib/metadata';
 import { profilePage } from '@/lib/structured-data';
@@ -97,6 +99,23 @@ export default function HomePage() {
           </Chapter>
         }
       />
+
+      <Chapter
+        command="stack --list"
+        title="Skills"
+        detail={
+          <Facts
+            items={skills.map((s) => [s.title, s.description.join(', ')])}
+          />
+        }
+      >
+        <p className="text">What I used to build everything above.</p>
+        <p>
+          <Link href="/about#skills" className="link">
+            What I use each one for
+          </Link>
+        </p>
+      </Chapter>
 
       <Chapter
         scene

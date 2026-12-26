@@ -27,7 +27,9 @@ I’m a full stack engineer with a backend focus. I like owning the whole thing:
 
 Khelar Jhuli is the clearest example. It started as an idea. I built the game, the API, the website, the admin dashboard and the deployment, and I still look after all of it.
 
-At work I build the parts a business depends on: payments and automated payouts, live logistics tracking, and AI features on a large CRM platform.
+At work I build the parts a business depends on: payments, automated payouts and live logistics tracking.
+
+AI has been part of all three of my jobs. At Digital Pylot I built a custom RAG chatbot that calls tools and reads documents, plus workflow automation, on local and hosted models. Before that came candidate evaluation and interview generation at Softvence, and a document assistant at Monster Studio.
 
 If it has an endpoint, I wrote it, documented it, and probably got paged for it once. Production is the deliverable.
 
@@ -39,49 +41,49 @@ If it has an endpoint, I wrote it, documented it, and probably got paged for it 
 
 ### Languages
 
-_TypeScript-first for type-safe backends; Python for AI, automation, and FastAPI services._
+_TypeScript first, with Python for AI, automation and FastAPI services._
 
 `TypeScript` `JavaScript (ES6+)` `Python`
 
-### Frontend
-
-_React and Next.js interfaces built against the APIs I design, from dashboards to full product sites._
-
-`React` `Next.js`
-
 ### Backend
 
-_Node.js/NestJS for real-time and modular services; FastAPI for ML and async workloads._
+_NestJS for real-time and modular services, FastAPI for AI and async work._
 
 `Node.js` `NestJS` `FastAPI` `Express.js`
 
+### AI & LLM
+
+_RAG chatbots, tool calling and document search in production, on local or hosted models._
+
+`OpenAI API` `Ollama` `RAG` `Tool Calling` `Vector Search`
+
+### Frontend
+
+_Product sites and dashboards, built against the APIs I design._
+
+`React` `Next.js`
+
 ### Data Layer
 
-_Polyglot persistence, relational, document, and in-memory stores chosen per workload, with typed access through Prisma and Drizzle._
+_A store that suits each job, with typed access through Prisma and Drizzle._
 
 `PostgreSQL` `MongoDB` `Redis` `Prisma` `Drizzle` `Mongoose`
 
-### Cloud & DevOps
-
-_Containerized deployments on AWS, automated through CI/CD and reverse-proxied on Linux._
-
-`Docker` `AWS (EC2, S3)` `Nginx` `Caddy` `GitHub Actions`
-
 ### Realtime
 
-_Live streaming (RTMP → HLS via mediamtx), signaling, and queue-driven background processing at product scale._
+_Live streaming from RTMP to HLS, chat and signaling, and background queues._
 
 `Socket.IO` `WebRTC` `BullMQ` `Redis Pub/Sub` `mediamtx`
 
-### AI & LLM
+### Cloud & DevOps
 
-_Production AI features, RAG pipelines, tool calling, and vector search over self-hosted or OpenAI models._
+_Containers shipped through CI/CD and run behind a reverse proxy on Linux._
 
-`OpenAI API` `Ollama` `RAG` `Vector Search`
+`Docker` `AWS (EC2, S3)` `Nginx` `Caddy` `GitHub Actions`
 
 ### Security & Auth
 
-_Auth flows shipped to production, JWT, Google OAuth with JWKS verification, Redis-backed OTP, 2FA, and RBAC._
+_Token and Google sign-in, one-time codes and role-based access, shipped to production._
 
 `JWT` `OAuth 2.0` `2FA & OTP` `RBAC`
 
