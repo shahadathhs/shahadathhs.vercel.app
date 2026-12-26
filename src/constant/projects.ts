@@ -277,7 +277,11 @@ export const projects: Project[] = [
       'dropgrid/cover.jpg',
       'The DropGrid website, with a game in progress on a phone',
     ),
-    shots: [],
+    shots: [
+      phone('dropgrid/menu.jpg', 'The menu, with the name built from blocks'),
+      phone('dropgrid/modes.jpg', 'Choosing one of the five modes'),
+      phone('dropgrid/play.jpg', 'A two-minute Ultra game in progress'),
+    ],
     built: [
       'Five game modes with local statistics and configurable controls',
       'Score sync and global leaderboards on a FastAPI backend',
@@ -302,7 +306,14 @@ export const projects: Project[] = [
       'gulibatto/cover.jpg',
       'The GuliBatto website, with marbles on bare ground',
     ),
-    shots: [],
+    shots: [
+      phone('gulibatto/menu.jpg', 'The menu, with marbles on the ground'),
+      phone('gulibatto/aim.jpg', 'Pulling back to aim the opening toss'),
+      phone(
+        'gulibatto/throw.jpg',
+        'A throw at the scattered marbles in Guli Khela',
+      ),
+    ],
     built: [
       'One Godot project with Jolt physics that exports to Android and the browser',
       'Rules decided from where the marbles come to rest, each tested on a hand-built board',
