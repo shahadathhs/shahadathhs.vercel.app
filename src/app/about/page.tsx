@@ -1,5 +1,7 @@
 import GithubActivity from '@/components/about/GithubActivity';
 import PageHeader from '@/components/layout/PageHeader';
+import BrightenText from '@/components/motion/BrightenText';
+import RiseHeading from '@/components/motion/RiseHeading';
 import { aboutParagraphs } from '@/constant/aboutMe';
 import { skills } from '@/constant/skillsData';
 import { pageMetadata } from '@/lib/metadata';
@@ -18,11 +20,15 @@ export default function AboutPage() {
       <PageHeader title="About" />
       <div className="max-w-[46ch] space-y-6 pb-20 text-xl leading-relaxed text-pretty sm:text-2xl sm:leading-relaxed">
         {aboutParagraphs.map((text) => (
-          <p key={text}>{text}</p>
+          <BrightenText
+            key={text}
+            text={text}
+            className="text-muted-foreground"
+          />
         ))}
       </div>
       <section className="border-t py-14">
-        <h2 className="text-2xl sm:text-3xl">What I work with</h2>
+        <RiseHeading text="What I work with" className="text-2xl sm:text-3xl" />
         <dl className="mt-8">
           {skills.map(({ title, description }) => (
             <div

@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import CoverTransition from '@/components/motion/CoverTransition';
+import TiltImage from '@/components/motion/TiltImage';
 import type { Project } from '@/constant/projects';
 
 const MAX_STACK = 5;
@@ -9,16 +11,20 @@ export default function ProjectCard({ project }: { project: Project }) {
   const { slug, name, kind, summary, stack, cover } = project;
   return (
     <article className="group relative">
-      <div className="overflow-hidden rounded-lg border transition-colors group-hover:border-input">
-        <Image
-          src={cover.src}
-          alt=""
-          width={cover.width}
-          height={cover.height}
-          sizes="(min-width: 760px) 580px, 100vw"
-          className="aspect-[16/10] w-full object-cover object-top"
-        />
-      </div>
+      <TiltImage>
+        <CoverTransition slug={slug}>
+          <div className="overflow-hidden rounded-lg border transition-colors group-hover:border-input">
+            <Image
+              src={cover.src}
+              alt=""
+              width={cover.width}
+              height={cover.height}
+              sizes="(min-width: 760px) 580px, 100vw"
+              className="drift aspect-[16/10] w-full object-cover object-top"
+            />
+          </div>
+        </CoverTransition>
+      </TiltImage>
       <div className="mt-5 flex items-baseline justify-between gap-4">
         <h3 className="text-2xl">
           <Link

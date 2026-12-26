@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Menu, X } from 'lucide-react';
+import { useScrollLock } from '@/components/motion/SmoothScroll';
 import { Button } from '@/components/ui/button';
 import { NAV_ITEMS, isActive } from '@/constant/navigationLinks';
 import { cn } from '@/lib/utils';
@@ -24,6 +25,8 @@ export default function Navbar() {
   // Remembering the page the menu was opened on closes it on any page change,
   // including the back button.
   const [menuPage, setMenuPage] = useState<string | null>(null);
+
+  useScrollLock(menuPage === pathname);
 
   useEffect(() => {
     let last = window.scrollY;

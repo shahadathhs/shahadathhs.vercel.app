@@ -3,6 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageHeader from '@/components/layout/PageHeader';
+import CoverTransition from '@/components/motion/CoverTransition';
+import RiseHeading from '@/components/motion/RiseHeading';
 import { Button } from '@/components/ui/button';
 import ProjectFacts from '@/components/work/ProjectFacts';
 import {
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: Props) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="grid gap-6 py-12 md:grid-cols-[1fr_2fr] md:gap-12">
-      <h2 className="text-2xl sm:text-3xl">{title}</h2>
+      <RiseHeading text={title} className="text-2xl sm:text-3xl" />
       <div className="max-w-[65ch] text-lg leading-relaxed">{children}</div>
     </section>
   );
@@ -70,15 +72,17 @@ export default async function ProjectPage({ params }: Props) {
           </Button>
         ))}
       </div>
-      <Image
-        src={cover.src}
-        alt={cover.alt}
-        width={cover.width}
-        height={cover.height}
-        sizes="(min-width: 1216px) 1152px, 100vw"
-        priority
-        className="mb-14 w-full rounded-lg border"
-      />
+      <CoverTransition slug={project.slug}>
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          width={cover.width}
+          height={cover.height}
+          sizes="(min-width: 1216px) 1152px, 100vw"
+          priority
+          className="mb-14 w-full rounded-lg border"
+        />
+      </CoverTransition>
       <ProjectFacts project={project} />
 
       <div className="divide-y">

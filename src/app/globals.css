@@ -93,3 +93,63 @@
     }
   }
 }
+
+/* Headings: each word rises out of its own mask. Text is visible by default. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rise-mask {
+    display: inline-block;
+    overflow: clip;
+    /* Room for descenders and tight tracking inside the mask. */
+    margin: -0.12em -0.08em -0.22em;
+    padding: 0.12em 0.08em 0.22em;
+    vertical-align: top;
+  }
+
+  .rise-word {
+    display: inline-block;
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+
+  .rise[data-wait] .rise-word {
+    animation: none;
+    transform: translateY(115%);
+  }
+
+  /* Card pictures drift inside their frame while the page scrolls. */
+  @supports (animation-timeline: view()) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.06) translateY(-2.5%);
+  }
+
+  to {
+    transform: scale(1.06) translateY(2.5%);
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

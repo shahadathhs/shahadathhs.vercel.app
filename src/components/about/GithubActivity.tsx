@@ -1,3 +1,4 @@
+import RiseHeading from '@/components/motion/RiseHeading';
 import {
   fetchGithubStats,
   GITHUB_STATS_USERNAME,
@@ -38,7 +39,7 @@ export default async function GithubActivity() {
   return (
     <section className="border-t py-14">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <h2 className="text-2xl sm:text-3xl">GitHub activity</h2>
+        <RiseHeading text="GitHub activity" className="text-2xl sm:text-3xl" />
         <a
           href={`https://github.com/${GITHUB_STATS_USERNAME}`}
           target="_blank"

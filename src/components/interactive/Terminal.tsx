@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Terminal as TerminalIcon, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useScrollLock } from '@/components/motion/SmoothScroll';
 import { useUI } from '@/context/ui-context';
 import {
   COMMANDS,
@@ -73,6 +74,7 @@ function Prompt({
 export default function Terminal() {
   const { terminalOpen, closeTerminal } = useUI();
   const router = useRouter();
+  useScrollLock(terminalOpen);
   const [lines, setLines] = useState<Line[]>([]);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -364,6 +366,7 @@ export default function Terminal() {
         {win !== 'min' ? (
           <div
             ref={bodyRef}
+            data-lenis-prevent
             className="flex-1 overflow-y-auto whitespace-pre-wrap break-words p-4 font-mono text-sm leading-relaxed"
           >
             {lines.map((line, i) => {

@@ -14,7 +14,7 @@ const PAGES: { path: string; text: string }[] = [
   { path: '/experience', text: 'Digital Pylot' },
   { path: '/writing', text: 'on Medium' },
   { path: '/about', text: 'with a backend focus' },
-  { path: '/contact', text: 'mailto:' },
+  { path: '/contact', text: 'Email is the best way' },
 ];
 
 const problems: string[] = [];
@@ -28,6 +28,12 @@ await Promise.all(
   PAGES.map(async ({ path, text }) => {
     const res = await fetch(BASE + path);
     const html = await res.text();
+    // What a reader sees: no scripts, no tags.
+    const words = html
+      .replace(/<script[\s\S]*?<\/script>/g, '')
+      .replace(/<!--.*?-->|<[^>]*>/g, '')
+      .replace(/&#x27;/g, "'")
+      .replace(/\s+/g, ' ');
     expect(res.status === 200, `${path}: status ${res.status}`);
     const h1s = html.match(/<h1[\s>]/g)?.length ?? 0;
     expect(h1s === 1, `${path}: ${h1s} h1 elements`);
@@ -35,7 +41,7 @@ await Promise.all(
       html.includes(`<link rel="canonical" href="${absoluteUrl(path)}"`),
       `${path}: wrong canonical`,
     );
-    expect(html.includes(text), `${path}: "${text}" is not in the HTML`);
+    expect(words.includes(text), `${path}: "${text}" is not in the HTML`);
     for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#]*)/g))
       links.add(href);
   }),

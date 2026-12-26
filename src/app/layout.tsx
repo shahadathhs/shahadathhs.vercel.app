@@ -8,6 +8,7 @@ import { socialLinks } from '@/constant/socialLinks';
 import { UIProvider } from '@/context/ui-context';
 import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
+import SmoothScroll from '@/components/motion/SmoothScroll';
 import Terminal from '@/components/interactive/Terminal';
 
 const plexSans = IBM_Plex_Sans({
@@ -117,6 +118,7 @@ export default function RootLayout({
           >
             Skip to content
           </a>
+          <SmoothScroll />
           <Navbar />
           <main id="main" tabIndex={-1} className="min-h-[70dvh] outline-none">
             {children}

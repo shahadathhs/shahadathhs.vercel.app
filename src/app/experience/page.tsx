@@ -1,4 +1,5 @@
 import PageHeader from '@/components/layout/PageHeader';
+import StackCards from '@/components/motion/StackCards';
 import { Button } from '@/components/ui/button';
 import { experienceData } from '@/constant/experienceData';
 import { heroData } from '@/constant/heroData';
@@ -17,11 +18,11 @@ export default function ExperiencePage() {
   return (
     <div className="page pb-24">
       <PageHeader title="Experience" intro={intro} />
-      <ol>
+      <StackCards>
         {experienceData.map((job) => (
-          <li
+          <div
             key={job.company}
-            className="grid gap-6 border-t py-12 md:grid-cols-[1fr_2fr] md:gap-12"
+            className="grid gap-6 p-6 sm:p-10 md:grid-cols-[1fr_2fr] md:gap-12"
           >
             <div>
               <h2 className="text-3xl">{job.company}</h2>
@@ -38,10 +39,10 @@ export default function ExperiencePage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </li>
+          </div>
         ))}
-      </ol>
-      <div className="border-t pt-12">
+      </StackCards>
+      <div className="pt-14">
         <Button asChild size="lg" variant="outline">
           <a href={heroData.resumeLink} target="_blank" rel="noreferrer">
             Read my resume
