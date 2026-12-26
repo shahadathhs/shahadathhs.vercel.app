@@ -147,7 +147,7 @@ Self-hosted live streaming with real-time chat and automatic recording.
 
 ### [Systemix](https://github.com/shahadathhs/systemix)
 
-Eleven published packages for building secure Node.js systems.
+Eight security libraries and three developer tools for Node.js, all published.
 
 [Website](https://systemix.vercel.app/) · [npm](https://www.npmjs.com/org/systemix)
 
