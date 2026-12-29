@@ -1,3 +1,9 @@
+# [1.32.0](https://github.com/shahadathhs/shahadathhs.vercel.app/compare/v1.31.0...v1.32.0) (2026-12-26)
+
+### Features
+
+- **skills:** show skills on the home page and say more about AI ([cc52171](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/cc52171dbc653bc56eff43e5502c495beb5fa444))
+
 # [1.31.0](https://github.com/shahadathhs/shahadathhs.vercel.app/compare/v1.30.0...v1.31.0) (2026-12-26)
 
 ### Features
