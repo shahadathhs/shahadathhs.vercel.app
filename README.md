@@ -27,9 +27,9 @@ I’m a full stack engineer with a backend focus. I like owning the whole thing:
 
 Khelar Jhuli is the clearest example. It started as an idea. I built the game, the API, the website, the admin dashboard and the deployment, and I still look after all of it.
 
-At work I build the parts a business depends on: payments, automated payouts and live logistics tracking.
+At work I build the parts a business depends on: payments and automated payouts, live tracking, HR software, and customer sites that go from domain to live.
 
-AI has been part of all three of my jobs. At Digital Pylot I built a custom RAG chatbot that calls tools and reads documents, plus workflow automation, on local and hosted models. Before that came candidate evaluation and interview generation at Softvence, and a document assistant at Monster Studio.
+AI has been part of all three of my jobs. At Digital Pylot I helped build an assistant that answers from a platform’s own knowledge, respects what each user may see, calls tools and reads documents, on local and hosted models. Before that came candidate evaluation and interview generation at Softvence, and suggestions and a document assistant at Monster Studio.
 
 If it has an endpoint, I wrote it, documented it, and probably got paged for it once. Production is the deliverable.
 
@@ -95,30 +95,32 @@ _Token and Google sign-in, one-time codes and role-based access, shipped to prod
 
 _Feb 2026 - Present · Dhaka, Bangladesh · On-site_
 
-- Shipped AI features on a large-scale CRM/CMS microservices platform, custom RAG chatbot, tool calling, document retrieval, and workflow automation, backend to deployment.
-- Built a fully customizable CMS, admins manage themes, layouts, pages, and dynamic content with zero code changes, cutting content-ops turnaround to minutes.
-- Developed REST APIs on PostgreSQL and MongoDB with dynamic configuration and role-based notifications driving complex business workflows.
-- Runs on Linux VPS: Nginx, SSL, CI/CD, deployed, monitored, and kept the microservices honest.
+- Helped build an AI assistant for a large CRM platform. It answers from the platform’s own knowledge, respects what each user may see, calls tools, reads documents and sorts email.
+- Worked on a service that takes a new customer site from domain to deployment.
+- Built a fully customizable CMS and client portal, where admins change branding, layouts, pages and content without touching code.
+- Fix and extend services across the platform, from notifications to configuration and leads, with REST APIs on PostgreSQL and MongoDB.
+- Look after the Linux servers: Nginx, SSL, CI/CD and monitoring.
 
 ### Back End Developer · Softvence Agency
 
 _Jul 2025 - Feb 2026 · Dhaka, Bangladesh · On-site_
 
-- Engineered a platform-level payment engine, subscriptions, promo codes, and rule-based automated payouts moving real money, on time.
-- Built Uber-style real-time logistics tracking, dynamic multi-party routing that adapts to live weather.
-- Automated HR and payroll workflows, timezone-aware scheduling, activity streams, and location-aware map services.
-- Shipped AI automation, candidate evaluation, interview generation, and contextual analytics.
-- Owned PostgreSQL schemas (Prisma/Drizzle), Redis caching, and AWS EC2 + S3, with monitoring to prove it.
+- Built a payment engine with subscriptions, promo codes and rule-based automated payouts.
+- Built real-time tracking for several kinds of user at once, with live location, chat, and routing that adapts to the weather.
+- Built HR software covering attendance, shifts, payroll, projects, surveys and team chat.
+- Shipped AI for hiring: candidate evaluation, interview generation and analytics.
+- Added video lessons and one-to-one audio and video calls to a training platform.
+- Took client projects from database to deployment: PostgreSQL, Redis caching, AWS EC2 and S3, and monitoring.
 
 ### Web Developer · Monster Studio
 
 _Aug 2024 - Apr 2025 · Chattogram, Bangladesh · On-site_
 
-- Shipped features across a monorepo powering 20+ production websites, responsive, SEO-optimized, and fast.
-- Built an AI document assistant with retrieval-based, context-aware answers.
-- Created internal tools, custom CMS and creator utilities wired to external APIs like YouTube.
-- Led a frontend team through code reviews and task coordination, better reviews, faster delivery.
-- Hardened reliability with unit and performance tests across projects.
+- Started with automated tests for MERN apps, frontend and backend, using Jest, Vitest and Cypress.
+- Shipped features across a monorepo of 20+ production web tools, responsive, fast and built for search.
+- Added AI to those tools: suggestions from a topic, and a document assistant that extracts, analyses and answers.
+- Built the CMS behind their blogs and branding, and workflow tools for video creators, connected to APIs like YouTube.
+- Led a frontend team through code reviews and task coordination.
 
 ---
 

@@ -44,9 +44,9 @@ export default function HomePage() {
         title="I started with websites."
       >
         <p className="text">
-          At Monster Studio in Chattogram I shipped features across one monorepo
-          behind 20+ production websites, and led a frontend team through code
-          reviews.
+          At Monster Studio in Chattogram I started with automated tests, then
+          shipped features across one monorepo of 20+ production web tools, some
+          with AI inside, and led a frontend team through code reviews.
         </p>
         <p className="text-sm text-white/80">Aug 2024 - Apr 2025</p>
       </Chapter>
@@ -59,9 +59,9 @@ export default function HomePage() {
         title="Then I moved to the backend."
       >
         <p className="text">
-          At Softvence in Dhaka I built a payment engine with subscriptions and
-          automated payouts, live logistics tracking, and HR and payroll
-          workflows. Real money, on time.
+          At Softvence in Dhaka I built client projects from the database to
+          deployment: payments with automated payouts, live tracking, HR and
+          payroll, video calls, and AI that helps with hiring.
         </p>
         <p className="text-sm text-white/80">Jul 2025 - Feb 2026</p>
       </Chapter>
@@ -74,9 +74,9 @@ export default function HomePage() {
         title="Now I keep them running too."
       >
         <p className="text">
-          At Digital Pylot I ship AI features on a large CRM platform and look
-          after the Linux servers under it: deployed, monitored, and kept
-          honest.
+          At Digital Pylot I work on a large CRM platform: an AI assistant that
+          respects who may see what, customer sites that go from domain to live,
+          and the Linux servers underneath.
         </p>
         <p className="text-sm text-white/80">Feb 2026 - Present</p>
         <p>
