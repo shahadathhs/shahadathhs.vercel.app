@@ -1,3 +1,9 @@
+# [1.33.0](https://github.com/shahadathhs/shahadathhs.vercel.app/compare/v1.32.0...v1.33.0) (2026-12-29)
+
+### Features
+
+- **experience:** say more about the work at each job ([64c09b3](https://github.com/shahadathhs/shahadathhs.vercel.app/commit/64c09b3f2029ee14a895ded2d11e92a3290de632))
+
 # [1.32.0](https://github.com/shahadathhs/shahadathhs.vercel.app/compare/v1.31.0...v1.32.0) (2026-12-26)
 
 ### Features
